@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÓRBITA — Sistema de contenido</title>
+  <meta name="description" content="Un sistema para ordenar perfiles, referencias, ideas, guiones, audios, calendario y métricas. Todo en un solo lugar.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="mark" src="assets/logo-rojo.png" alt="" width="34" height="34">
+        <div class="brand-text">
+          <strong>ÓRBITA</strong>
+          <small>sistema de contenido</small>
+        </div>
+      </div>
+
+      <nav id="nav" class="nav" aria-label="Secciones">
+        <button data-view="panel" class="nav-item"><span class="num">01</span><span>Panel</span></button>
+        <button data-view="perfiles" class="nav-item"><span class="num">02</span><span>Perfiles</span></button>
+        <button data-view="referencias" class="nav-item"><span class="num">03</span><span>Referencias</span></button>
+        <button data-view="audios" class="nav-item"><span class="num">04</span><span>Audios</span></button>
+        <button data-view="mercado" class="nav-item"><span class="num">05</span><span>Mercado</span></button>
+        <button data-view="ideas" class="nav-item"><span class="num">06</span><span>Ideas</span></button>
+        <button data-view="guiones" class="nav-item"><span class="num">07</span><span>Guiones</span></button>
+        <button data-view="calendario" class="nav-item"><span class="num">08</span><span>Calendario</span></button>
+        <button data-view="metricas" class="nav-item"><span class="num">09</span><span>Métricas</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button data-view="ajustes" class="nav-item nav-settings"><span class="num">10</span><span>Ajustes</span></button>
+        <p>Tu base, tus reglas.<br>Todo queda en este dispositivo.</p>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="active-profile">
+          <label for="activeProfile">Perfil activo</label>
+          <select id="activeProfile" aria-label="Perfil activo"></select>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-pill">Local · sin servidor</span>
+          <button class="btn btn-ghost" id="quickIdea">+ Idea</button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/seed.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
