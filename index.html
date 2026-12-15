@@ -413,6 +413,39 @@ details.edit-details .form-grid { margin-top: 12px; }
 
 .table-wrap td .toolbar-group { flex-wrap: nowrap; gap: 6px; }
 
+/* ---------- concepto vivo y tres procesos ---------- */
+.concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 16px; }
+.concept-item { background: var(--panel); padding: 14px 16px; min-width: 0; }
+.concept-item p { margin: 6px 0 0; color: var(--text-2); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.concept-label { display: flex; align-items: baseline; gap: 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.concept-label .mono { font-size: 10px; color: var(--muted); letter-spacing: 0; }
+
+.process-card { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); padding: 16px; }
+.process-card.is-live { background: var(--panel-2); border-color: var(--line-2); }
+.live-process { margin-bottom: 20px; }
+.process-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.process-head .eyebrow { margin-bottom: 4px; }
+.process-head strong { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.process-head .toolbar-group { flex-wrap: wrap; }
+.process-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.process-step { background: var(--panel); padding: 12px 14px; min-width: 0; }
+.is-live .process-step { background: var(--panel-2); }
+.process-step-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.step-num { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.step-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.process-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.process-lines li { position: relative; padding-left: 11px; font-size: 12px; line-height: 1.45; color: var(--text-2); overflow-wrap: anywhere; }
+.process-lines li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 1px; background: var(--dim); }
+.process-product-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+
+.journal { display: grid; gap: 12px; }
+.driver { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.driver:last-child { border-bottom: 0; }
+.driver > div { min-width: 0; }
+.driver strong { display: block; font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }
+.driver span { display: block; font-size: 11px; color: var(--dim); }
+.driver .badge { flex: 0 0 auto; }
+
 @media (max-width: 1120px) {
   .grid-2 { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
@@ -469,6 +502,8 @@ details.edit-details .form-grid { margin-top: 12px; }
   .grid-3 { grid-template-columns: 1fr; }
   .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sug { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .concept-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
@@ -478,6 +513,8 @@ details.edit-details .form-grid { margin-top: 12px; }
   .week-grid { grid-template-columns: 1fr; }
   .form-inline .field { flex-basis: 100%; }
   .btn { padding: 9px 12px; }
+  .process-card { padding: 12px; }
+  .process-step { padding: 10px 12px; }
 }
 
 </style>
@@ -495,18 +532,19 @@ details.edit-details .form-grid { margin-top: 12px; }
 
       <nav id="nav" class="nav" aria-label="Secciones">
         <button data-view="panel" class="nav-item"><span class="num">01</span><span>Panel</span></button>
-        <button data-view="perfiles" class="nav-item"><span class="num">02</span><span>Perfiles</span></button>
-        <button data-view="referencias" class="nav-item"><span class="num">03</span><span>Referencias</span></button>
-        <button data-view="audios" class="nav-item"><span class="num">04</span><span>Audios</span></button>
-        <button data-view="mercado" class="nav-item"><span class="num">05</span><span>Mercado</span></button>
-        <button data-view="ideas" class="nav-item"><span class="num">06</span><span>Ideas</span></button>
-        <button data-view="guiones" class="nav-item"><span class="num">07</span><span>Guiones</span></button>
-        <button data-view="calendario" class="nav-item"><span class="num">08</span><span>Calendario</span></button>
-        <button data-view="metricas" class="nav-item"><span class="num">09</span><span>Métricas</span></button>
+        <button data-view="concepto" class="nav-item"><span class="num">02</span><span>Concepto</span></button>
+        <button data-view="perfiles" class="nav-item"><span class="num">03</span><span>Perfiles</span></button>
+        <button data-view="referencias" class="nav-item"><span class="num">04</span><span>Referencias</span></button>
+        <button data-view="audios" class="nav-item"><span class="num">05</span><span>Audios</span></button>
+        <button data-view="mercado" class="nav-item"><span class="num">06</span><span>Mercado</span></button>
+        <button data-view="ideas" class="nav-item"><span class="num">07</span><span>Ideas</span></button>
+        <button data-view="guiones" class="nav-item"><span class="num">08</span><span>Guiones</span></button>
+        <button data-view="calendario" class="nav-item"><span class="num">09</span><span>Calendario</span></button>
+        <button data-view="metricas" class="nav-item"><span class="num">10</span><span>Métricas</span></button>
       </nav>
 
       <div class="sidebar-foot">
-        <button data-view="ajustes" class="nav-item nav-settings"><span class="num">10</span><span>Ajustes</span></button>
+        <button data-view="ajustes" class="nav-item nav-settings"><span class="num">11</span><span>Ajustes</span></button>
         <p>Tu base, tus reglas.<br>Todo queda en este dispositivo.</p>
       </div>
     </aside>
@@ -1357,7 +1395,7 @@ window.ORBITA_SEED = {
 
   // ---------- constantes ----------
   const STORAGE_KEY = "orbita.v1";
-  const VIEWS = ["panel", "perfiles", "referencias", "audios", "mercado", "ideas", "guiones", "calendario", "metricas", "ajustes"];
+  const VIEWS = ["panel", "concepto", "perfiles", "referencias", "audios", "mercado", "ideas", "guiones", "calendario", "metricas", "ajustes"];
   const FORMATS = ["Reel", "Carrusel", "Secuencia", "Stories", "Pieza larga"];
   const CAL_FORMATS = FORMATS.concat(["DM"]);
   const IDEA_STATUSES = ["Semilla", "Lista", "En guion", "Publicada"];
@@ -1422,7 +1460,11 @@ window.ORBITA_SEED = {
 
   function short(s, n) {
     s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
-    return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
+    if (s.length <= n) return s;
+    let cut = s.slice(0, n - 1);
+    const sp = cut.lastIndexOf(" ");
+    if (sp > Math.floor((n - 1) * 0.55)) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,.;:]+$/, "") + "…";
   }
 
   function firstNonEmpty() {
@@ -1528,7 +1570,7 @@ window.ORBITA_SEED = {
   // ---------- estado ----------
   function defaultState() {
     if (!window.ORBITA_SEED) {
-      return { version: 1, activeProfileId: "", profiles: [], references: [], audios: [], market: [], ideas: [], scripts: [], calendar: [], metrics: [] };
+      return { version: 1, activeProfileId: "", profiles: [], references: [], audios: [], market: [], ideas: [], scripts: [], calendar: [], metrics: [], journal: [], conceptMeta: {} };
     }
     return clone(window.ORBITA_SEED);
   }
@@ -1539,6 +1581,8 @@ window.ORBITA_SEED = {
     ["references", "audios", "market", "ideas", "scripts", "calendar", "metrics"].forEach((k) => {
       if (!Array.isArray(data[k])) data[k] = [];
     });
+    if (!Array.isArray(data.journal)) data.journal = [];
+    if (!data.conceptMeta || typeof data.conceptMeta !== "object" || Array.isArray(data.conceptMeta)) data.conceptMeta = {};
     data.profiles.forEach((p) => {
       ["name", "handle", "role", "platforms", "link", "offer", "audience", "voice", "pillars", "goal", "cta", "about"].forEach((k) => {
         if (typeof p[k] !== "string") p[k] = "";
@@ -1595,6 +1639,7 @@ window.ORBITA_SEED = {
     calEditId: null,
     metricForm: null,
     metricEditId: null,
+    lastProcessId: null,
     focusSelector: null
   };
 
@@ -1626,6 +1671,7 @@ window.ORBITA_SEED = {
     ui.calEditId = null;
     ui.metricForm = null;
     ui.metricEditId = null;
+    ui.lastProcessId = null;
     ui.refPlatform = "todas";
     ui.ideaStatus = "todas";
     ui.ideaFormat = "todos";
@@ -1656,36 +1702,427 @@ window.ORBITA_SEED = {
     return Array.from(map.values()).map((a) => ({ key: a.key, n: a.n, reach: a.reach, inter: a.inter, shares: a.shares, consultas: a.consultas, rate: a.rateSum / a.n }));
   }
 
+  // ---------- análisis de texto y concepto vivo ----------
+  const FOOD_LABELS = { ref: "Referencia", idea: "Idea", script: "Guion", audio: "Audio", market: "Mercado", metric: "Métrica" };
+  const ACTION_LABELS = { alta: "integrado", edicion: "actualizado", baja: "quitado" };
+
+  const STOPWORDS = new Set((
+    "de la el los las un una unos unas y o u e que en a al del se su sus le les lo como mas pero si no ni por para con sin sobre entre hasta desde hacia cada todo toda todos todas esto esta este eso esa esos esas aquel aquella hay muy te me mi mis tu tus vos nosotros nosotras usted ustedes ellos ellas yo ella son es ser soy sos era eran fue fueron estan estamos tengo tenes tiene tenemos tienen haber hace hacen hacer hecho podes puede pueden poder quiero queres quiere quieren querer saber sabe saben sabes digo dice dicen decir decime cuando donde adonde quien quienes cual cuales cuanto cuanta cuantos cuantas porque aunque entonces tambien tampoco siempre nunca jamas mientras despues antes ahora hoy ayer manana aca ahi alli aqui alla bien mal asi solo sola solos solas aun ya casi poco mucha mucho muchos muchas tanto tanta tantos tantas mismo misma mismos mismas otro otra otros otras algo alguien nadie nada algun alguna algunos algunas ningun ninguna cosa cosas tipo parte partes forma formas manera maneras vez veces gran grande grandes menor mayor mejor peor nuevo nueva nuevos nuevas primero primera primer ultimo ultima final mostrar muestra muestre muestran mostras explicar explica explico explique contar decile mira mirar piensa pensar pasa pasar sale salir sirve servir sirva sirven ayuda ayudar ayudo cambia cambiar funciona funcionar usar usando usan conviene hacelo hacerlo tenerlo"
+  ).split(/\s+/));
+
+  const GENERIC_WORDS = new Set((
+    "contenido contenidos video videos reel reels post posts perfil perfiles cuenta cuentas instagram tiktok youtube https www com app link links historia historias texto textos linea lineas palabra palabras guion guiones caption captions tesis gancho ganchos"
+  ).split(/\s+/));
+
+  const LEXICON = {
+    enemigo: [
+      { label: "la vergüenza de mostrar", stems: ["verguenza", "exponer", "humillar", "admitir", "averguenza"] },
+      { label: "la perfección que no llega", stems: ["perfect", "perfeccion", "pulir", "prolijo", "terminado"] },
+      { label: "discutir por precio", stems: ["precio", "barato", "cobr", "presupuesto", "tarifa"] },
+      { label: "no mostrar el proceso", stems: ["proceso", "camino", "detras", "antes", "despues", "paso"] },
+      { label: "decidir a ciegas", stems: ["decision", "decidir", "anteproyecto", "plano", "obra", "terreno"] },
+      { label: "el miedo a no estar listo", stems: ["miedo", "arrancar", "animarte", "confiar"] },
+      { label: "publicar sin prueba", stems: ["prueba", "dato", "caso", "testimonio"] },
+      { label: "el alcance vacío", stems: ["alcance", "algoritmo", "ruido", "seguidores"] }
+    ],
+    promesa: [
+      { label: "mostrar el proceso que justifica el precio", stems: ["proceso", "camino", "mostrar", "precio"] },
+      { label: "entender lo que hay detrás de cada decisión", stems: ["entender", "detras", "decision", "explicar"] },
+      { label: "ordenar lo que ya tenés para mostrar primero", stems: ["ordenar", "sistema", "paso", "portafolio"] },
+      { label: "dar el primer paso sin esperar a estar listo", stems: ["primer", "arrancar", "animarte", "listo"] },
+      { label: "volver visible lo que justifica tu valor", stems: ["valor", "visible", "obra", "luz", "detalle"] }
+    ]
+  };
+
+  function stripAccents(s) {
+    return String(s == null ? "" : s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function lowerFirst(s) {
+    const t = String(s == null ? "" : s).trim();
+    return t ? t.charAt(0).toLowerCase() + t.slice(1) : "";
+  }
+
+  function capFirst(s) {
+    const t = String(s == null ? "" : s).trim();
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+  }
+
+  function endDot(s) {
+    const t = String(s == null ? "" : s).trim().replace(/[.\s]+$/, "");
+    return t ? t + "." : "";
+  }
+
+  function firstSentence(text) {
+    const s = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!s) return "";
+    const m = s.match(/^(.+?[.!?…])(\s|$)/);
+    return (m ? m[1] : s).trim();
+  }
+
+  function hashStr(s) {
+    let h = 2166136261;
+    const str = String(s == null ? "" : s);
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  function pickOne(list, seed, salt) {
+    return list[(seed + (salt || 0)) % list.length];
+  }
+
+  function cleanScriptText(text) {
+    return String(text || "").split(/\n+/).map((l) => l
+      .replace(/^[>\s]+/, "")
+      .replace(/^\d+\s*[—·.)-]\s*/, "")
+      .replace(/\s*\/\/\/?\s*$/, "")
+      .trim()
+    ).filter((l) => l && !/^\[[A-ZÁÉÍÓÚÜÑ ]+\]$/.test(l)).join(". ");
+  }
+
+  function textTokens(text) {
+    const raw = String(text == null ? "" : text).toLowerCase().match(/[a-záéíóúüñ]+/gi) || [];
+    return raw.map((w) => ({ norm: stripAccents(w).toLowerCase(), raw: w }));
+  }
+
+  function excludeWordsFor(p) {
+    const set = new Set(GENERIC_WORDS);
+    if (p) [p.name, p.handle].forEach((s) => textTokens(s).forEach((t) => set.add(t.norm)));
+    return set;
+  }
+
+  function keywordScores(entries, exclude, limit) {
+    const scores = new Map();
+    const surface = new Map();
+    const order = new Map();
+    let seq = 0;
+    (entries || []).forEach((e) => {
+      if (!e || !e.text) return;
+      const w = e.weight == null ? 1 : e.weight;
+      textTokens(e.text).forEach((t) => {
+        if (t.norm.length < 4 || STOPWORDS.has(t.norm) || exclude.has(t.norm) || /^\d+$/.test(t.norm)) return;
+        if (!scores.has(t.norm)) {
+          scores.set(t.norm, 0);
+          order.set(t.norm, seq++);
+          surface.set(t.norm, t.raw);
+        }
+        scores.set(t.norm, scores.get(t.norm) + w);
+        const cur = surface.get(t.norm);
+        if (t.raw !== stripAccents(t.raw) && cur === stripAccents(cur)) surface.set(t.norm, t.raw);
+      });
+    });
+    return Array.from(scores.entries())
+      .sort((a, b) => (b[1] - a[1]) || (order.get(a[0]) - order.get(b[0])))
+      .slice(0, limit || 6)
+      .map(([norm, score]) => ({ word: surface.get(norm), norm: norm, score: score }));
+  }
+
+  function foodEntries(type, item) {
+    if (!item) return [];
+    const arr = [];
+    const push = (text, weight) => { const t = String(text == null ? "" : text).trim(); if (t) arr.push({ text: t, weight: weight }); };
+    if (type === "ref") {
+      push(item.title, 1.2);
+      push(item.hook, 1.6);
+      push(item.takeaway, 1.5);
+      String(item.tags || "").split(/[,;]+/).forEach((t) => push(t.trim(), 2.4));
+    } else if (type === "idea") {
+      push(item.title, 1.4);
+      push(item.hook, 1.6);
+      push(item.thesis, 1.5);
+      push(item.proof, 1.2);
+      push(item.notes, 1.1);
+    } else if (type === "script") {
+      push(item.title, 1.4);
+      push(cleanScriptText(item.screen), 1.2);
+      push(cleanScriptText(item.guion), 1.5);
+      push(item.caption, 1.3);
+      push(item.pinned, 0.6);
+    } else if (type === "audio") {
+      push(item.name, 1.2);
+      push(item.mood, 1.5);
+      push(item.notes, 1.3);
+      push(item.usage, 0.7);
+    } else if (type === "market") {
+      push(item.niche, 1.2);
+      push(item.whatWorks, 1.4);
+      push(item.gap, 1.6);
+    } else if (type === "metric") {
+      push(item.title, 1.5);
+      push(item.notes, 1.5);
+      push(item.format, 0.5);
+      push(item.platform, 0.4);
+    }
+    return arr;
+  }
+
+  function scoreSignals(text) {
+    const norm = stripAccents(String(text || "").toLowerCase());
+    function best(options) {
+      let hit = null;
+      options.forEach((o) => {
+        let s = 0;
+        o.stems.forEach((st) => {
+          let idx = 0;
+          while ((idx = norm.indexOf(st, idx)) !== -1) { s++; idx += st.length; }
+        });
+        if (s > 0 && (!hit || s > hit.score)) hit = { label: o.label, score: s };
+      });
+      return hit;
+    }
+    return { enemigo: best(LEXICON.enemigo), promesa: best(LEXICON.promesa) };
+  }
+
+  function computeConcept(profileId) {
+    const p = state.profiles.find((x) => x.id === profileId);
+    if (!p) return null;
+    const refs = state.references.filter((x) => x.profileId === p.id);
+    const ideas = state.ideas.filter((x) => x.profileId === p.id);
+    const scripts = state.scripts.filter((x) => x.profileId === p.id);
+    const audios = state.audios.filter((x) => x.profileId === p.id);
+    const market = state.market.filter((x) => x.profileId === p.id);
+    const metrics = state.metrics.filter((x) => x.profileId === p.id);
+    const cal = state.calendar.filter((x) => x.profileId === p.id);
+    const ex = excludeWordsFor(p);
+    const BASE_WEIGHT = { ref: 1.0, idea: 1.5, script: 0.9, audio: 0.5, market: 0.8, metric: 0.8 };
+    const ROLE = {
+      ref: "Marca el gancho y el ángulo",
+      idea: "Fija la tesis",
+      script: "Aporta estructura y cierre",
+      audio: "Marca el clima",
+      market: "Abre el hueco",
+      metric: "Aporta prueba, formato y CTA"
+    };
+    const DRIVER_BASE = { ref: 4.0, idea: 5.0, script: 4.2, audio: 2.0, market: 3.6, metric: 4.6 };
+    const lists = [["ref", refs], ["idea", ideas], ["script", scripts], ["audio", audios], ["market", market], ["metric", metrics]];
+    const foods = [];
+    const kwEntries = [];
+    lists.forEach(([type, list]) => {
+      list.forEach((item, i) => {
+        const bonus = i === 0 ? 0.6 : i === 1 ? 0.35 : i === 2 ? 0.15 : 0;
+        const weight = BASE_WEIGHT[type] * (1 + bonus);
+        foodEntries(type, item).forEach((e) => kwEntries.push({ text: e.text, weight: e.weight * weight }));
+        const stamp = item.processedAt ? (Date.parse(item.processedAt) || 0) : 0;
+        foods.push({
+          type: type, item: item, stamp: stamp,
+          peso: DRIVER_BASE[type] + (i === 0 ? 1.2 : i === 1 ? 0.5 : i === 2 ? 0.2 : 0) + (stamp ? 2 : 0),
+          label: foodLabel(type, item)
+        });
+      });
+    });
+    [p.audience, p.pillars, p.offer, p.about, p.goal].forEach((t) => { if (t) kwEntries.push({ text: t, weight: 0.9 }); });
+    foods.sort((a, b) => (b.stamp - a.stamp) || (b.peso - a.peso));
+    const top = foods[0] || null;
+    const kws = keywordScores(kwEntries, ex, 6).map((k) => k.word);
+    const k1 = kws[0] || "proceso", k2 = kws[1] || "precio", k3 = kws[2] || "prueba";
+    const pilares = String(p.pillars || "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5);
+    const pilar1 = pilares[0] || k1;
+    const tono = firstNonEmpty(firstSentence(p.voice), "Voseo. Frases cortas. Primero el diagnóstico, después el paso.");
+
+    const topText = top ? foodEntries(top.type, top.item).map((e) => e.text).join(" ") : "";
+    const allText = foods.map((f) => foodEntries(f.type, f.item).map((e) => e.text).join(" ")).join(" ") + " " + [p.audience, p.offer, p.pillars, p.about].join(" ");
+    const topSig = scoreSignals(topText + " " + p.pillars + " " + p.audience);
+    const allSig = scoreSignals(allText);
+    const enemigo = capFirst((topSig.enemigo || allSig.enemigo || { label: "lo que no se muestra" }).label);
+    const promesa = capFirst((topSig.promesa || allSig.promesa || { label: "mostrar lo que ya sabés" }).label);
+
+    let tesis = "";
+    // El audio marca clima y tono, pero la tesis sale del alimento con contenido.
+    const source = top && top.type === "audio" ? (foods.find((f) => f.type !== "audio") || top) : top;
+    if (source) {
+      const it = source.item;
+      if (source.type === "idea") tesis = firstNonEmpty(it.thesis, it.hook, it.title);
+      else if (source.type === "ref") tesis = firstNonEmpty(firstSentence(it.takeaway), it.hook, it.title);
+      else if (source.type === "script") {
+        const linked = it.ideaId ? ideas.find((i) => i.id === it.ideaId) : null;
+        tesis = firstNonEmpty(linked && linked.thesis, firstSentence(it.caption), it.title);
+      } else if (source.type === "market") tesis = "El hueco está en " + lowerFirst(endDot(firstNonEmpty(it.gap, it.whatWorks, it.account))).replace(/\.$/, "") + ".";
+      else if (source.type === "metric") tesis = (it.format || "La pieza") + " con “" + short(it.title, 48) + "” rindió " + pct(rateOf(it)) + " de tasa" + (num(it.consultas) ? " y " + fmtNum(it.consultas) + " consulta(s)" : (num(it.compartidos) ? " y " + fmtNum(it.compartidos) + " compartido(s)" : "")) + ".";
+      else if (source.type === "audio") tesis = "El clima lo pone " + it.name + (it.mood ? ": " + it.mood : "") + ".";
+      tesis = endDot(tesis);
+    }
+    if (!tesis) tesis = endDot(firstNonEmpty(firstSentence(p.audience), p.goal, "Cargá tu primera referencia o idea para formar el concepto."));
+
+    let angulo = "";
+    if (top) {
+      if (top.type === "idea") angulo = "Desarrollar “" + short(top.item.title, 46) + "” con foco en " + k1 + " y " + k2 + ".";
+      else if (top.type === "ref") angulo = "Adaptar el gancho de " + (top.item.author || "la referencia") + " a " + k1 + " y " + k2 + ".";
+      else if (top.type === "script") angulo = "Sostener la estructura de “" + short(top.item.title, 42) + "” en " + k1 + " y " + k2 + ".";
+      else if (top.type === "market") angulo = "Ocupar el hueco de " + (top.item.account || "la cuenta") + " con " + k1 + " y " + k2 + ".";
+      else if (top.type === "metric") angulo = "Repetir " + (top.item.format || "el formato") + " con foco en " + k1 + " y " + k2 + ".";
+      else if (top.type === "audio") angulo = "Sostener " + k1 + " con un clima " + lowerFirst(endDot(top.item.mood || "propio")).replace(/\.$/, "") + ".";
+    }
+    if (!angulo) angulo = "Hablar de " + k1 + " con foco en " + k2 + " desde " + pilar1.toLowerCase() + ".";
+
+    const valid = metrics.filter((m) => num(m.alcance) > 0);
+    const byFormat = aggregate(valid, (m) => m.format).sort((a, b) => b.rate - a.rate);
+    const byCta = aggregate(valid.filter((m) => CTA_KEYS.includes(m.cta) && num(m.consultas) > 0), (m) => m.cta).sort((a, b) => b.consultas - a.consultas);
+    const byPlat = aggregate(valid, (m) => m.platform).sort((a, b) => b.rate - a.rate);
+    const ideaFmt = aggregate(ideas, (i) => i.format).sort((a, b) => b.n - a.n)[0];
+    const formato = (byFormat[0] && FORMATS.includes(byFormat[0].key)) ? byFormat[0].key : (ideaFmt && FORMATS.includes(ideaFmt.key) ? ideaFmt.key : "Reel");
+    const cta = byCta[0] ? byCta[0].key : (CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO");
+    const plataforma = byPlat[0] ? byPlat[0].key : "Instagram";
+
+    let prueba = "";
+    if (byFormat[0]) {
+      prueba = "Mejor formato: " + byFormat[0].key + " (" + pct(byFormat[0].rate) + " de tasa, " + byFormat[0].n + " pieza(s)).";
+      const topCons = valid.slice().sort((a, b) => num(b.consultas) - num(a.consultas))[0];
+      if (topCons && num(topCons.consultas) > 0) prueba += " “" + short(topCons.title, 40) + "” trajo " + fmtNum(topCons.consultas) + " consulta(s).";
+    } else if (top && top.type === "idea" && top.item.proof) {
+      prueba = firstSentence(top.item.proof);
+    } else if (top && top.type === "ref") {
+      prueba = "Referencia: " + (top.item.title || top.item.author) + " (" + (top.item.platform || "red") + " · " + (top.item.author || "—") + ").";
+    } else if (top && top.type === "metric") {
+      prueba = "“" + short(top.item.title, 40) + "”: " + fmtNum(top.item.alcance) + " de alcance, " + fmtNum(top.item.compartidos) + " compartidos, " + fmtNum(top.item.consultas) + " consultas.";
+    } else {
+      prueba = "Sin métricas todavía: la prueba entra cuando cargás la primera pieza publicada.";
+    }
+
+    const audiencia = endDot(firstNonEmpty(firstSentence(p.audience), "Público a definir en Perfiles"));
+    const audShort = short(audiencia.replace(/\.$/, ""), 90);
+    const resumen = p.name + " le habla a " + lowerFirst(audShort) + ". Sostiene que " + lowerFirst(tesis.replace(/\.$/, "")) + ". Ángulo: " + lowerFirst(angulo.replace(/\.$/, "")) + ". Empuja contra " + lowerFirst(enemigo.replace(/\.$/, "")) + " y promete " + lowerFirst(promesa.replace(/\.$/, "")) + ". Cierra con " + cta + " en formato " + formato + ".";
+    const drivers = foods.slice(0, 5).map((f) => ({ type: f.type, id: f.item.id, label: f.label, rol: ROLE[f.type], peso: Math.round(f.peso * 10) / 10 }));
+    const concept = {
+      profileId: p.id, tesis: tesis, angulo: angulo, promesa: endDot(promesa), enemigo: endDot(enemigo),
+      prueba: endDot(prueba), tono: endDot(tono), cta: cta, formato: formato, plataforma: plataforma,
+      keywords: kws, pilares: pilares, audiencia: audiencia, resumen: resumen, drivers: drivers,
+      pulso: { refs: refs.length, ideas: ideas.length, scripts: scripts.length, audios: audios.length, market: market.length, metrics: metrics.length, calendar: cal.length },
+      signature: ""
+    };
+    concept.signature = JSON.stringify([concept.tesis, concept.angulo, concept.promesa, concept.enemigo, concept.prueba, concept.tono, concept.cta, concept.formato, concept.plataforma, concept.keywords, concept.pilares, concept.audiencia, drivers.map((d) => d.type + ":" + d.id)]);
+    return concept;
+  }
+
+  const CONCEPT_LABELS = {
+    tesis: "Tesis", angulo: "Ángulo", promesa: "Promesa", enemigo: "Enemigo", prueba: "Prueba",
+    tono: "Tono", cta: "CTA", formato: "Formato", plataforma: "Plataforma", keywords: "Palabras clave",
+    pilares: "Pilares", audiencia: "A quién le habla"
+  };
+
+  function snapshotConcept(c) {
+    if (!c) return null;
+    return {
+      tesis: c.tesis, angulo: c.angulo, promesa: c.promesa, enemigo: c.enemigo, prueba: c.prueba,
+      tono: c.tono, cta: c.cta, formato: c.formato, plataforma: c.plataforma,
+      keywords: (c.keywords || []).slice(), pilares: (c.pilares || []).slice(), audiencia: c.audiencia
+    };
+  }
+
+  function diffConcept(before, after) {
+    const out = [];
+    if (!before || !after) return out;
+    Object.keys(CONCEPT_LABELS).forEach((k) => {
+      const a = Array.isArray(before[k]) ? before[k].join(", ") : String(before[k] || "");
+      const b = Array.isArray(after[k]) ? after[k].join(", ") : String(after[k] || "");
+      if (a !== b) out.push(CONCEPT_LABELS[k] + " → " + short(b || "sin dato", 150));
+    });
+    return out;
+  }
+
+  function ensureConcept(p) {
+    if (!p) return null;
+    const concept = computeConcept(p.id);
+    if (!concept) return null;
+    if (!state.conceptMeta || typeof state.conceptMeta !== "object") state.conceptMeta = {};
+    const prev = state.conceptMeta[p.id];
+    if (!prev || prev.signature !== concept.signature) {
+      state.conceptMeta[p.id] = {
+        version: prev && prev.version ? prev.version + 1 : 1,
+        signature: concept.signature,
+        updatedAt: todayISO()
+      };
+      save();
+    }
+    concept.version = state.conceptMeta[p.id].version;
+    concept.updatedAt = state.conceptMeta[p.id].updatedAt;
+    return concept;
+  }
+
+  function foodLabel(type, item) {
+    if (!item) return "";
+    if (type === "ref") return (item.author || "Referencia") + (item.title ? " · " + short(item.title, 40) : "");
+    if (type === "idea") return short(firstNonEmpty(item.title, item.hook, "Idea sin título"), 64);
+    if (type === "script") return short(firstNonEmpty(item.title, "Guion sin título"), 64);
+    if (type === "audio") return (item.name || "Audio") + (item.artist ? " · " + item.artist : "");
+    if (type === "market") return item.account || "Cuenta sin nombre";
+    if (type === "metric") return short(firstNonEmpty(item.title, "Métrica sin título"), 64);
+    return "";
+  }
+
+  function analyzeFood(type, item, concept) {
+    const p = state.profiles.find((x) => x.id === item.profileId) || {};
+    const kws = keywordScores(foodEntries(type, item), excludeWordsFor(p), 6).map((k) => k.word);
+    const lines = [];
+    if (type === "ref") {
+      lines.push("Cuenta: " + (item.author || "—") + " · " + (item.platform || "Red") + " · " + (item.format || "Formato sin definir") + ".");
+      if (item.hook) lines.push("Gancho original: “" + short(item.hook, 110) + "”.");
+      if (item.takeaway) lines.push("Qué te llevás: " + short(item.takeaway, 150));
+      if (item.tags) lines.push("Etiquetas: " + item.tags + ".");
+      lines.push("Traducción: idea en formato " + ({ "Lista": "Carrusel", "Caso": "Carrusel", "Foto/secuencia": "Secuencia" }[item.format] || "Reel") + " y guion con CTA " + ((concept && concept.cta) || "ESPACIO") + ".");
+    } else if (type === "idea") {
+      lines.push("Gancho: “" + short(firstNonEmpty(item.hook, item.title), 110) + "”.");
+      if (item.thesis) lines.push("Tesis: " + short(item.thesis, 150));
+      if (item.proof) lines.push("Prueba: " + short(item.proof, 150));
+      lines.push("Formato " + (item.format || "Reel") + " · CTA " + (item.cta || "—") + ".");
+    } else if (type === "script") {
+      const firstScreen = String(item.screen || "").split(/\n+/).map((s) => s.trim()).filter(Boolean)[0] || "";
+      const thesisGuess = firstSentence(item.caption) || firstSentence(cleanScriptText(item.guion));
+      lines.push("Formato " + (item.format || "Reel") + (item.format === "Secuencia" ? " · sin keyword" : " · CTA " + (item.cta || "—")) + ".");
+      if (firstScreen) lines.push("Primera línea: “" + short(firstScreen, 100) + "”.");
+      if (thesisGuess) lines.push("Tesis detectada: " + short(thesisGuess, 150));
+      lines.push("Texto leído: " + cleanScriptText(item.guion).split(/\s+/).filter(Boolean).length + " palabras de guion y " + String(item.caption || "").split(/\s+/).filter(Boolean).length + " de caption.");
+    } else if (type === "audio") {
+      lines.push("Audio: " + (item.name || "—") + (item.artist ? " — " + item.artist : "") + " · " + (item.usage || "sin uso definido") + ".");
+      if (item.mood) lines.push("Clima: " + item.mood + ".");
+      if (item.notes) lines.push("Notas: " + short(item.notes, 140));
+    } else if (type === "market") {
+      lines.push("Cuenta: " + (item.account || "—") + " · " + (item.platform || "Red") + (item.niche ? " · " + item.niche : "") + ".");
+      if (item.whatWorks) lines.push("Qué le funciona: " + short(item.whatWorks, 150));
+      if (item.gap) lines.push("Hueco: " + short(item.gap, 150));
+      lines.push("Traducción: idea y guion para ocupar el hueco con CTA " + ((concept && concept.cta) || "ESPACIO") + ".");
+    } else if (type === "metric") {
+      lines.push("Pieza: “" + (item.title || "—") + "” · " + (item.format || "—") + " · " + (item.platform || "—") + ".");
+      lines.push("Números: " + fmtNum(item.alcance) + " alcance · " + fmtNum(item.interacciones) + " interacciones · " + fmtNum(item.compartidos) + " compartidos · " + fmtNum(item.consultas) + " consultas. Tasa " + pct(rateOf(item)) + ".");
+      lines.push("Lectura: " + firstNonEmpty(concept && concept.prueba, "se recalcula el formato y el CTA que más responde.") + " CTA del concepto: " + ((concept && concept.cta) || "—") + ".");
+    }
+    lines.push("Palabras que aporta: " + (kws.length ? kws.join(", ") : "sin términos nuevos") + ".");
+    return { lines: lines.filter(Boolean), keywords: kws };
+  }
+
   // ---------- motor de sugerencias ----------
   let sugCache = {};
 
-  function draftFromRef(ref, p) {
+  function draftFromRef(ref, p, concept) {
     const map = { "Voz en cámara": "Reel", "Texto en pantalla": "Reel", "Lista": "Carrusel", "Caso": "Carrusel", "Foto/secuencia": "Secuencia", "Otro": "Reel" };
+    const c = concept || (p ? computeConcept(p.id) : null) || {};
+    const kws = keywordScores(foodEntries("ref", ref), excludeWordsFor(p), 4).map((k) => k.word);
     return {
-      title: "Robar de " + (ref.author || "la referencia") + ": " + short(firstNonEmpty(ref.takeaway, ref.hook, ref.title), 58),
-      hook: firstNonEmpty(ref.hook, ref.title, "Gancho a adaptar"),
-      thesis: firstNonEmpty(ref.takeaway, "Qué quiere probar la pieza."),
+      title: "Robar de " + (ref.author || "la referencia") + ": " + short(firstNonEmpty(ref.takeaway, ref.hook, ref.title, c.tesis), 58),
+      hook: firstNonEmpty(ref.hook, ref.title, c.tesis, "Gancho a adaptar"),
+      thesis: firstNonEmpty(ref.takeaway, c.tesis, "Qué quiere probar la pieza."),
       proof: ref.title ? "Referencia: " + ref.title + " (" + ref.platform + " · " + ref.author + ")" : "Referencia de " + ref.author,
       format: map[ref.format] || "Reel",
-      cta: CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO",
+      cta: CTA_KEYS.includes(p.cta) ? p.cta : ((c.cta && CTA_KEYS.includes(c.cta)) ? c.cta : "ESPACIO"),
       status: "Semilla",
       audioId: "",
-      notes: "Robado de " + ref.author + " · " + ref.platform + (ref.url ? " · " + ref.url : ""),
+      notes: "Robado de " + (ref.author || "la referencia") + " · " + (ref.platform || "red") + (kws.length ? " · Foco: " + kws.join(", ") : "") + (ref.url ? " · " + ref.url : ""),
       sourceRefId: ref.id
     };
   }
 
-  function draftFromGap(m, p) {
+  function draftFromGap(m, p, concept) {
+    const c = concept || (p ? computeConcept(p.id) : null) || {};
+    const kws = keywordScores(foodEntries("market", m), excludeWordsFor(p), 4).map((k) => k.word);
     return {
-      title: "Hueco: " + short(m.gap, 58),
-      hook: "Lo que nadie está mostrando: " + short(m.gap, 76),
-      thesis: "En " + m.account + " funciona: " + firstNonEmpty(m.whatWorks, "lo que ya se ve en el mercado."),
-      proof: "Hueco detectado mirando " + m.account + " (" + (m.platform || "redes") + ").",
+      title: "Hueco: " + short(firstNonEmpty(m.gap, c.tesis, "lo que no está mostrando el mercado"), 58),
+      hook: "Lo que nadie está mostrando: " + short(firstNonEmpty(m.gap, c.tesis, "el proceso detrás del resultado"), 76),
+      thesis: "En " + (m.account || "el mercado") + " funciona: " + firstNonEmpty(m.whatWorks, c.tesis, "lo que ya se ve en el mercado."),
+      proof: "Hueco detectado mirando " + (m.account || "la competencia") + " (" + (m.platform || "redes") + ").",
       format: "Reel",
-      cta: CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO",
+      cta: CTA_KEYS.includes(p.cta) ? p.cta : ((c.cta && CTA_KEYS.includes(c.cta)) ? c.cta : "ESPACIO"),
       status: "Semilla",
       audioId: "",
-      notes: "Oportunidad frente a " + m.account + ": " + m.gap,
+      notes: "Oportunidad frente a " + (m.account || "la cuenta") + ": " + firstNonEmpty(m.gap, "hueco sin detallar") + (kws.length ? " · Foco: " + kws.join(", ") : ""),
       sourceMarketId: m.id
     };
   }
@@ -1702,6 +2139,7 @@ window.ORBITA_SEED = {
     const scripts = state.scripts.filter((x) => x.profileId === p.id);
     const cal = state.calendar.filter((x) => x.profileId === p.id);
     const metrics = state.metrics.filter((x) => x.profileId === p.id);
+    const concept = computeConcept(p.id) || {};
     const baseCta = CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO";
 
     function add(sug) {
@@ -1733,7 +2171,7 @@ window.ORBITA_SEED = {
         id: "ref-" + ref.id,
         title: "Robar de " + ref.author + ": " + short(firstNonEmpty(ref.takeaway, ref.hook, ref.title), 52),
         detail: "Gancho original: “" + short(firstNonEmpty(ref.hook, ref.title), 88) + "”.",
-        action: { label: "Guardar como idea", type: "saveIdea", draft: draftFromRef(ref, p) }
+        action: { label: "Guardar como idea", type: "saveIdea", draft: draftFromRef(ref, p, concept) }
       });
     });
 
@@ -1743,7 +2181,7 @@ window.ORBITA_SEED = {
         id: "gap-" + m.id,
         title: "Hueco frente a " + m.account + ": " + short(m.gap, 50),
         detail: "Lo que ya funciona ahí: " + short(firstNonEmpty(m.whatWorks, "sin dato cargado."), 84),
-        action: { label: "Convertir en idea", type: "saveIdea", draft: draftFromGap(m, p) }
+        action: { label: "Convertir en idea", type: "saveIdea", draft: draftFromGap(m, p, concept) }
       });
     });
 
@@ -1760,6 +2198,7 @@ window.ORBITA_SEED = {
       const byFormat = aggregate(valid, (m) => m.format).sort((a, b) => b.rate - a.rate);
       if (byFormat.length && byFormat[0].rate > 0) {
         const f = byFormat[0];
+        const best = valid.filter((m) => m.format === f.key).sort((a, b) => rateOf(b) - rateOf(a))[0];
         add({
           id: "met-fmt-" + f.key,
           title: "Repetí " + f.key + ": mejor tasa (" + pct(f.rate) + ")",
@@ -1768,15 +2207,16 @@ window.ORBITA_SEED = {
             label: "Guardar idea de formato",
             type: "saveIdea",
             draft: {
-              title: "Repetir " + f.key + ": segundo ángulo",
-              hook: "[Gancho nuevo para " + f.key + "]",
-              thesis: "El formato " + f.key + " tuvo la mejor tasa (" + pct(f.rate) + ") en " + p.name + ".",
+              title: "Segunda vuelta de “" + short(best ? best.title : "la pieza que funcionó", 44) + "”",
+              hook: firstNonEmpty(best && firstSentence(best.notes), "Otra entrada para “" + short(best ? best.title : "la pieza que funcionó", 44) + "”."),
+              thesis: "El formato " + f.key + " tuvo la mejor tasa (" + pct(f.rate) + ") en " + p.name + ". Mismo formato, ángulo nuevo.",
               proof: f.n + " pieza(s), " + f.shares + " compartidos, " + f.consultas + " consultas.",
               format: FORMATS.includes(f.key) ? f.key : "Reel",
-              cta: baseCta,
+              cta: best && CTA_KEYS.includes(best.cta) ? best.cta : baseCta,
               status: "Semilla",
               audioId: "",
-              notes: "Sale de las métricas cargadas. Mismo formato, ángulo nuevo."
+              notes: "Sale de las métricas cargadas." + (best ? " Pieza base: “" + best.title + "”." : ""),
+              sourceMetricId: best ? best.id : ""
             }
           }
         });
@@ -1784,6 +2224,7 @@ window.ORBITA_SEED = {
       const byCta = aggregate(valid.filter((m) => CTA_KEYS.includes(m.cta) && num(m.consultas) > 0), (m) => m.cta).sort((a, b) => b.consultas - a.consultas);
       if (byCta.length) {
         const c = byCta[0];
+        const bestCta = valid.filter((m) => m.cta === c.key).sort((a, b) => num(b.consultas) - num(a.consultas))[0];
         add({
           id: "met-cta-" + c.key,
           title: "El CTA que más responde: " + c.key,
@@ -1792,15 +2233,16 @@ window.ORBITA_SEED = {
             label: "Guardar idea con " + c.key,
             type: "saveIdea",
             draft: {
-              title: "Pieza de cierre con " + c.key,
-              hook: "[Gancho a definir]",
-              thesis: "Cerrar con " + c.key + ": es el CTA que más consultas trajo (" + c.consultas + ").",
+              title: "Cierre con " + c.key + ": segunda vuelta de “" + short(bestCta ? bestCta.title : "la pieza que trajo consultas", 38) + "”",
+              hook: firstNonEmpty(bestCta && firstSentence(bestCta.notes), "Cerrar con " + c.key + " abre la conversación, no la fuerza."),
+              thesis: "Cerrar con " + c.key + ": es el CTA que más consultas trajo (" + c.consultas + ") en " + p.name + ".",
               proof: c.n + " pieza(s) con " + c.key + " · " + c.consultas + " consultas.",
               format: "Reel",
               cta: c.key,
               status: "Semilla",
               audioId: "",
-              notes: "Sale de las métricas cargadas."
+              notes: "Sale de las métricas cargadas.",
+              sourceMetricId: bestCta ? bestCta.id : ""
             }
           }
         });
@@ -1816,14 +2258,15 @@ window.ORBITA_SEED = {
             type: "saveIdea",
             draft: {
               title: "Segundo ángulo: " + top.title,
-              hook: "[Cambiar el gancho, mismo tema]",
+              hook: firstNonEmpty(firstSentence(top.notes), "El tema vuelve: " + short(top.title, 52) + "."),
               thesis: "“" + top.title + "” trajo " + top.consultas + " consultas; repetir el tema con otra entrada.",
               proof: (top.platform || "Red") + " · " + top.format + " · tasa " + pct(rateOf(top)) + ".",
               format: FORMATS.includes(top.format) ? top.format : "Reel",
               cta: CTA_KEYS.includes(top.cta) ? top.cta : baseCta,
               status: "Semilla",
               audioId: "",
-              notes: "Sale de la métrica con más consultas."
+              notes: "Sale de la métrica con más consultas.",
+              sourceMetricId: top.id
             }
           }
         });
@@ -1904,7 +2347,7 @@ window.ORBITA_SEED = {
     }).join("") + "</div>";
   }
 
-  // ---------- generador de guiones ----------
+  // ---------- generador de guiones (derivado del alimento + concepto) ----------
   function splitSentences(text) {
     return String(text || "").split(/\n+/).map((s) => s.trim()).filter(Boolean)
       .map((s) => s.replace(/([.!?…])\s+/g, "$1\n")).join("\n").split(/\n+/).map((s) => s.trim()).filter(Boolean);
@@ -1916,22 +2359,70 @@ window.ORBITA_SEED = {
     const body = content.slice(0, max - 1);
     const out = body.slice();
     const free = max - out.length - 1;
-    if (free > 0) out.push.apply(out, support.slice(Math.max(0, support.length - free)));
+    if (free > 0) out.push.apply(out, support.slice(0, free));
     out.push(ctaLine);
     return out;
   }
 
-  function buildGuion(idea, format, cta) {
+  function conceptOr(concept, p) {
+    if (concept && concept.keywords) return concept;
+    const prof = p || profile();
+    return prof ? (computeConcept(prof.id) || {}) : {};
+  }
+
+  function ideaKeywords(idea, concept, limit) {
+    const lim = limit || 5;
+    const ex = excludeWordsFor(profile() || {});
+    const entries = [];
+    if (idea) foodEntries("idea", idea).forEach((e) => entries.push({ text: e.text, weight: e.weight * 3 }));
+    if (concept && concept.keywords) concept.keywords.forEach((k) => entries.push({ text: k, weight: 16 }));
+    const kws = keywordScores(entries, ex, lim).map((k) => k.word);
+    if (concept && concept.keywords) {
+      concept.keywords.forEach((k) => { if (kws.length < lim && kws.indexOf(k) === -1) kws.push(k); });
+    }
+    if (!kws.length) kws.push("proceso");
+    return kws;
+  }
+
+  function guionSupport(concept, seed) {
+    const c = concept || {};
+    const kws = c.keywords && c.keywords.length ? c.keywords : ["proceso", "prueba", "precio"];
+    const k1 = kws[0] || "proceso";
+    const k2 = kws[1] || "prueba";
+    const enemigo = lowerFirst(String(c.enemigo || "lo que no se muestra").replace(/\.$/, ""));
+    const promesa = lowerFirst(String(c.promesa || "mostrar lo que ya sabés").replace(/\.$/, ""));
+    const out = [];
+    out.push(pickOne([
+      "El tema es “" + k1 + "”. Lo que traba es " + enemigo + ".",
+      "Si “" + k1 + "” te cuesta, el problema no es el tema: es " + enemigo + ".",
+      "Con “" + k1 + "” pasa eso: pesa más " + enemigo + " que la falta de información."
+    ], seed, 0));
+    out.push(pickOne([
+      "Se destraba de una forma: " + promesa + ".",
+      "La salida es concreta: " + promesa + ".",
+      "Y eso se resuelve con una sola cosa: " + promesa + "."
+    ], seed, 1));
+    if (c.audiencia) out.push("Le habla a " + lowerFirst(String(c.audiencia).replace(/\.$/, "")) + ".");
+    out.push(pickOne([
+      "“" + k2 + "” es la parte que casi nadie muestra.",
+      "Aplicalo a “" + k2 + "” y cambia cómo te leen.",
+      "Probá con “" + k2 + "”: una sola pieza alcanza para probar."
+    ], seed, 2));
+    return out;
+  }
+
+  function buildGuion(idea, format, cta, concept) {
     const c = CTAS[cta] || CTAS.ESPACIO;
-    const hook = firstNonEmpty(idea.hook, idea.title, "Gancho a definir").trim();
+    const conceptArg = conceptOr(concept);
+    const hook = firstNonEmpty(idea.hook, idea.title, conceptArg.tesis, "Gancho a definir").trim();
     const thesis = String(idea.thesis || "").trim();
     const proof = String(idea.proof || "").trim();
     const hookLines = hook.split(/\n+/).map((s) => s.trim()).filter(Boolean);
     const thesisSentences = splitSentences(thesis);
     const proofSentences = splitSentences(proof);
     const question = "Contestá con una palabra: " + c.question;
-
-    const support = ["Lo que no se muestra, no se entiende.", "Y lo que no se entiende, se discute por precio."];
+    const seed = hashStr([idea.title, idea.hook, idea.thesis, idea.proof, format, conceptArg.version || 0].join("|"));
+    const support = guionSupport(conceptArg, seed);
     const content = hookLines.concat(thesisSentences, proofSentences);
 
     if (format === "Carrusel") {
@@ -1946,10 +2437,12 @@ window.ORBITA_SEED = {
 
     if (format === "Stories") {
       const lines = ["[STORIES]", "1 · Encuesta — " + c.question.replace("¿", "").replace("?", "")];
-      lines.push("2 · Prueba — " + firstNonEmpty(proofSentences[0], thesisSentences[0], hookLines[0]));
-      lines.push("3 · Breakdown — " + firstNonEmpty(thesisSentences[0], hookLines[0]));
+      lines.push("2 · Prueba — " + firstNonEmpty(proofSentences[0], conceptArg.prueba, thesisSentences[0], hookLines[0]));
+      lines.push("3 · Breakdown — " + firstNonEmpty(thesisSentences[0], hookLines[0], conceptArg.tesis));
       if (thesisSentences[1]) lines.push("4 · Desarrollo — " + thesisSentences[1]);
-      lines.push((lines.length) + " · CTA — " + c.offerShort);
+      else if (support[0]) lines.push("4 · Desarrollo — " + support[0]);
+      if (support[1]) lines.push("5 · Puente — " + support[1]);
+      lines.push(lines.length + " · CTA — " + c.offerShort);
       return lines.join("\n");
     }
 
@@ -1957,7 +2450,9 @@ window.ORBITA_SEED = {
       const parts = ["Apertura — " + hookLines.join(" ")];
       if (thesis) parts.push("Desarrollo — " + thesisSentences.join(" "));
       if (proof) parts.push("Prueba — " + proofSentences.join(" "));
-      parts.push("Giro — lo que no se muestra, no se entiende. Y lo que no se entiende, se discute por precio.");
+      parts.push("Giro — " + support[0] + " " + support[1]);
+      if (support[2]) parts.push("Contexto — " + support[2]);
+      if (support[3]) parts.push("Aplicación — " + support[3]);
       parts.push("Cierre — " + c.offerShort);
       return ["[PIEZA LARGA]"].concat(parts.map((p, i) => (i + 1) + " · " + p)).join("\n");
     }
@@ -1977,8 +2472,7 @@ window.ORBITA_SEED = {
       out[out.length - 1] += " ///";
     }
     out.push(">");
-    out.push("> Lo que no se muestra, no se entiende. //");
-    out.push("> Y lo que no se entiende, se discute por precio. ///");
+    support.forEach((l, i) => out.push("> " + l + (i === support.length - 1 ? " //" : "")));
     out.push(">");
     out.push("> " + c.offerLine);
     out.push(">");
@@ -1988,35 +2482,77 @@ window.ORBITA_SEED = {
     return out.join("\n");
   }
 
-  function buildCaption(idea, format, cta) {
+  function buildCaption(idea, format, cta, concept) {
     const c = CTAS[cta] || CTAS.ESPACIO;
-    const proof = String(idea.proof || "").trim();
+    const conceptArg = conceptOr(concept);
+    const seed = hashStr([idea.title, idea.hook, idea.thesis, idea.proof, format, conceptArg.version || 0, "cap"].join("|"));
+    const kws = ideaKeywords(idea, conceptArg, 5);
+    const k1 = kws[0] || "proceso", k2 = kws[1] || "prueba", k3 = kws[2] || "precio";
+    const enemigo = lowerFirst(String(conceptArg.enemigo || "lo que no se muestra").replace(/\.$/, ""));
+    const promesa = lowerFirst(String(conceptArg.promesa || "mostrar lo que ya sabés").replace(/\.$/, ""));
+    const proof = firstNonEmpty(String(idea.proof || "").trim(), conceptArg.prueba || "");
     const openings = {
-      "Reel": "Lo que explicás por privado es lo que te falta publicar.",
-      "Carrusel": "Si tu trabajo se entiende recién cuando lo explicás, el carrusel todavía no está mostrando el proceso.",
-      "Secuencia": "El alcance no lo da la estética. Lo da una frase que incomoda en el primer frame.",
-      "Stories": "Una story no vende sola. Prepara la conversación que sigue en el DM.",
-      "Pieza larga": "Un caso contado con calma vende más que diez frases sueltas."
+      "Reel": [
+        "Si “" + k1 + "” te frena, no es falta de información: es " + enemigo + ".",
+        "“" + capFirst(k1) + "” no se arregla con más “" + k2 + "”. Se arregla con una cosa: " + promesa + "."
+      ],
+      "Carrusel": [
+        "Un carrusel no muestra " + k1 + " por acumular placas. Lo muestra cuando " + promesa + ".",
+        "Si “" + k1 + "” se entiende recién cuando lo explicás en voz alta, el carrusel todavía no está mostrando " + k2 + "."
+      ],
+      "Secuencia": [
+        "El alcance no lo da la estética. Lo da una frase que nombra " + enemigo + ".",
+        "Una secuencia no se comparte por linda: se comparte cuando “" + k1 + "” le sirve a alguien más."
+      ],
+      "Stories": [
+        "Una story no vende sola. Abre la conversación sobre " + enemigo + ".",
+        "Si “" + k1 + "” es lo que más te preguntan, la story arranca por ahí."
+      ],
+      "Pieza larga": [
+        "Un caso contado con calma pesa más que diez frases sobre “" + k1 + "”.",
+        "Lo que “" + k1 + "” pide no es más información: es " + promesa + "."
+      ]
     };
+    const openingList = openings[format] || openings.Reel;
     const lines = [];
-    lines.push(openings[format] || openings.Reel);
+    lines.push(pickOne(openingList, seed, 0));
     lines.push("");
     lines.push("Tres señales de que te está pasando:");
     lines.push("");
-    lines.push("1. Te preguntan lo mismo y respondés una y otra vez.");
-    lines.push("2. Tenés algo terminado que todavía no mostraste.");
-    lines.push("3. Podés explicarlo en voz alta, pero no aparece en tu perfil.");
+    lines.push("1. Te preguntan por “" + k1 + "” y respondés lo mismo cada vez.");
+    lines.push("2. Tenés “" + k2 + "” resuelto, pero no aparece en tu perfil.");
+    lines.push("3. “" + capFirst(k3) + "” lo explicás en voz alta; en pantalla no se ve.");
     lines.push("");
-    lines.push(proof || "Eso que repetís no es una consulta: es contenido.");
+    lines.push(proof ? endDot(proof) : "Eso que repetís no es una consulta: es “" + k1 + "” que todavía no se muestra.");
     lines.push("");
-    lines.push("No necesitás preparar una clase.");
-    lines.push("Contá ese tramo en tres pasos: qué había antes, qué decidiste, qué cambió después.");
+    lines.push("Cómo se aplica:");
+    lines.push("1. Elegí un solo caso de “" + k1 + "”.");
+    lines.push("2. Mostrá qué había antes de “" + k2 + "”.");
+    lines.push("3. Cerrá con lo que cambió después.");
     lines.push("");
     lines.push(format === "Secuencia" ? "Si te sirve, compartilo con alguien que le sirva." : c.captionLine);
     return lines.join("\n");
   }
 
-  function buildRecordPlan(idea, format, audio) {
+  function buildPinned(idea, format, cta, concept) {
+    const c = CTAS[cta] || CTAS.ESPACIO;
+    const conceptArg = conceptOr(concept);
+    const kws = ideaKeywords(idea, conceptArg, 3);
+    const k1 = kws[0] || "empezar", k2 = kws[1] || "esperar";
+    if (format === "Secuencia") {
+      const seed = hashStr([idea.title, idea.thesis, idea.hook, "pin"].join("|"));
+      return pickOne([
+        "¿Por dónde arrancarías: “" + k1 + "” o “" + k2 + "”? Contestá con una palabra.",
+        "¿Qué te frena más: “" + k1 + "” o “" + k2 + "”? Contestá con una palabra.",
+        "¿“" + capFirst(k1) + "” o “" + k2 + "”? Contestá con una palabra."
+      ], seed, 0);
+    }
+    return c.pinned;
+  }
+
+  function buildRecordPlan(idea, format, audio, concept) {
+    const conceptArg = conceptOr(concept);
+    const kws = ideaKeywords(idea, conceptArg, 3);
     const base = {
       "Reel": "Plano fijo a cámara, a la altura de los ojos. Pantalla negra 2 s con la primera línea. Una toma por bloque; cortes cada 2–3 s. Cierre sin sonrisa: no leer el caption en cámara.",
       "Carrusel": "6 placas verticales 1080×1350. Frames del video o fotos de proceso + una frase por placa, texto editable. Placa 1 con la tensión; última con el CTA. Sin pedir guardado ni reposteo.",
@@ -2025,6 +2561,10 @@ window.ORBITA_SEED = {
       "Pieza larga": "Grabar por bloques separados. Apoyar el texto en capturas del proceso. Primer plano de la cara solo en la apertura y el cierre."
     };
     const lines = [base[format] || base.Reel];
+    lines.push("Foco de esta pieza: " + kws.map((k) => "“" + k + "”").join(" · ") + ".");
+    if (format === "Reel" || format === "Carrusel" || format === "Secuencia") {
+      lines.push("Pantalla: una frase del guion por " + (format === "Reel" ? "corte" : (format === "Carrusel" ? "placa" : "frame")) + ". No agregar texto que no esté en el guion.");
+    }
     if (audio) {
       lines.push("Audio: " + audio.name + (audio.artist ? " — " + audio.artist : "") + (audio.usage ? " · " + audio.usage : "") + (audio.mood ? " · " + audio.mood : "") + ". Volumen bajo: la voz manda.");
     } else {
@@ -2035,28 +2575,80 @@ window.ORBITA_SEED = {
     return lines.join("\n");
   }
 
-  function buildScriptObject(ideaLike, format, cta, profileObj) {
-    const p = profileObj || profile();
+  function buildScreen(idea, format, concept) {
+    const hook = firstNonEmpty(idea.hook, idea.title, concept && concept.tesis, "Gancho a definir").trim();
+    const lines = hook.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+    return upper(lines.slice(0, 4).join("\n"));
+  }
+
+  function buildScriptFields(ideaLike, format, cta, p, concept, audio) {
     const fmt = FORMATS.includes(format) ? format : "Reel";
-    const key = CTA_KEYS.includes(cta) ? cta : "ESPACIO";
-    const audio = ideaLike.audioId ? state.audios.find((a) => a.id === ideaLike.audioId) : null;
-    const now = todayISO();
+    const prof = p || profile();
+    const key = CTA_KEYS.includes(cta) ? cta : (prof && CTA_KEYS.includes(prof.cta) ? prof.cta : "ESPACIO");
+    const conceptArg = concept || (prof ? (computeConcept(prof.id) || {}) : {});
     const sinKeyword = fmt === "Secuencia";
     return {
-      id: uid("s"),
-      profileId: p.id,
-      ideaId: ideaLike.id || "",
       title: firstNonEmpty(ideaLike.title, ideaLike.hook, "Guion sin título"),
       format: fmt,
       cta: sinKeyword ? "" : key,
-      screen: upper(firstNonEmpty(ideaLike.hook, ideaLike.title)),
-      guion: buildGuion(ideaLike, fmt, key),
-      caption: buildCaption(ideaLike, fmt, key),
-      pinned: sinKeyword ? "Contestá con una palabra: " + CTAS[key].question : CTAS[key].pinned,
-      recordPlan: buildRecordPlan(ideaLike, fmt, audio),
-      createdAt: now,
-      updatedAt: now
+      screen: buildScreen(ideaLike, fmt, conceptArg),
+      guion: buildGuion(ideaLike, fmt, key, conceptArg),
+      caption: buildCaption(ideaLike, fmt, key, conceptArg),
+      pinned: buildPinned(ideaLike, fmt, key, conceptArg),
+      recordPlan: buildRecordPlan(ideaLike, fmt, audio || null, conceptArg)
     };
+  }
+
+  function buildScriptObject(ideaLike, format, cta, profileObj, concept) {
+    const p = profileObj || profile();
+    const audio = ideaLike.audioId ? state.audios.find((a) => a.id === ideaLike.audioId) : null;
+    const now = todayISO();
+    const conceptArg = concept || (p ? computeConcept(p.id) : null) || {};
+    const fields = buildScriptFields(ideaLike, format, cta, p, conceptArg, audio);
+    return Object.assign({ id: uid("s"), profileId: p.id, ideaId: ideaLike.id || "" }, fields, {
+      createdAt: now,
+      updatedAt: now,
+      auto: false,
+      edited: false,
+      sourceType: "manual",
+      sourceId: "",
+      conceptVersion: conceptArg.version || 0
+    });
+  }
+
+  function createAutoScript(idea, format, cta, p, concept, sourceType, sourceId) {
+    const fmt = FORMATS.includes(format) ? format : "Reel";
+    const conceptArg = concept || computeConcept(p.id) || {};
+    const key = CTA_KEYS.includes(cta) ? cta : (CTA_KEYS.includes(conceptArg.cta) ? conceptArg.cta : (CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO"));
+    const script = buildScriptObject(idea, fmt, key, p, conceptArg);
+    script.ideaId = idea.id;
+    script.auto = true;
+    script.sourceType = sourceType || "idea";
+    script.sourceId = sourceId || idea.id;
+    script.conceptVersion = conceptArg.version || 0;
+    state.scripts.unshift(script);
+    if (idea.status !== "Publicada") idea.status = "En guion";
+    return script;
+  }
+
+  function refreshAutoScripts(p, conceptArg, skipIds) {
+    if (!p) return [];
+    const concept = conceptArg || computeConcept(p.id) || {};
+    const skip = skipIds || {};
+    const updated = [];
+    state.scripts.forEach((s) => {
+      if (s.profileId !== p.id || !s.auto || skip[s.id]) return;
+      const idea = s.ideaId ? state.ideas.find((i) => i.id === s.ideaId && i.profileId === p.id) : null;
+      if (!idea) return;
+      const audio = idea.audioId ? state.audios.find((a) => a.id === idea.audioId) : null;
+      const fields = buildScriptFields(idea, s.format, s.cta || p.cta, p, concept, audio);
+      ["title", "screen", "guion", "caption", "pinned", "recordPlan"].forEach((k) => { s[k] = fields[k]; });
+      s.cta = fields.cta;
+      s.updatedAt = todayISO();
+      s.conceptVersion = concept.version || 0;
+      updated.push(s);
+    });
+    return updated;
   }
 
   function createScriptFromIdea(ideaId) {
@@ -2070,15 +2662,273 @@ window.ORBITA_SEED = {
       go("guiones");
       return;
     }
-    const script = buildScriptObject(idea, FORMATS.includes(idea.format) ? idea.format : "Reel", CTA_KEYS.includes(idea.cta) ? idea.cta : (CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO"), p);
-    state.scripts.unshift(script);
-    idea.status = "En guion";
+    const concept = computeConcept(p.id) || {};
+    const script = createAutoScript(idea, FORMATS.includes(idea.format) ? idea.format : "Reel", CTA_KEYS.includes(idea.cta) ? idea.cta : (CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO"), p, concept, "idea", idea.id);
+    script.conceptVersion = ensureConcept(p).version;
     ui.scriptId = script.id;
     ui.scriptForm = false;
     ui.scriptEditId = null;
     save();
     go("guiones");
     toast("Guion creado desde la idea");
+  }
+
+  // ---------- tres procesos: lectura, concepto y producto ----------
+  function schedulePiece(script, p, concept) {
+    const cal = state.calendar.filter((c) => c.profileId === p.id);
+    let date = todayISO();
+    for (let i = 0; i <= 21; i++) {
+      const d = addDaysISO(todayISO(), i);
+      if (!cal.some((c) => c.date === d && c.format === script.format)) { date = d; break; }
+      if (i === 21) date = d;
+    }
+    const entry = {
+      id: uid("c"), profileId: p.id, date: date, title: script.title, format: script.format,
+      cta: script.format === "Secuencia" ? "" : (CTA_KEYS.includes(script.cta) ? script.cta : (CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO")),
+      status: "Guion", ideaId: script.ideaId || "",
+      notes: "Sale del guion: " + short(firstNonEmpty(script.screen, cleanScriptText(script.guion)), 70)
+    };
+    state.calendar.push(entry);
+    return entry;
+  }
+
+  function productFor(type, item, action, p, concept) {
+    const out = { title: "", lines: [], refKind: "", refId: "", toast: "", scriptId: "", createdScriptId: "" };
+    const baja = action === "baja";
+    function scriptLine(s) {
+      return "Guion: “" + short(s.title, 64) + "” · " + s.format + (s.format === "Secuencia" ? " · sin keyword" : " · CTA " + s.cta) + ".";
+    }
+    if (baja) {
+      out.title = "Baja registrada";
+      if (type === "idea") out.lines.push("Los guiones y piezas vinculados se conservan sin la idea.");
+      else if (type === "script") out.lines.push("La pieza del calendario, si existe, se conserva.");
+      else if (type === "ref") out.lines.push("Las ideas y guiones que salieron de esta referencia se conservan.");
+      else if (type === "market") out.lines.push("Las ideas y guiones que salieron de esta cuenta se conservan.");
+      out.lines.push("El concepto se recalcula sin este alimento.");
+      out.toast = FOOD_LABELS[type] + " quitada · concepto actualizado";
+      return out;
+    }
+    if (type === "ref" || type === "market") {
+      const srcKey = type === "ref" ? "sourceRefId" : "sourceMarketId";
+      let idea = state.ideas.find((i) => i.profileId === p.id && i[srcKey] === item.id);
+      if (!idea) {
+        const draft = type === "ref" ? draftFromRef(item, p, concept) : draftFromGap(item, p, concept);
+        idea = Object.assign({ id: uid("i"), profileId: p.id, createdAt: todayISO() }, draft);
+        state.ideas.unshift(idea);
+        out.lines.push("Idea: “" + short(idea.title, 64) + "” · " + idea.format + " · CTA " + (idea.cta || "—") + ".");
+      } else {
+        out.lines.push("Idea existente: “" + short(idea.title, 64) + "”.");
+      }
+      let script = state.scripts.find((s) => s.ideaId === idea.id && s.profileId === p.id);
+      if (!script) {
+        script = createAutoScript(idea, idea.format, idea.cta, p, concept, type, item.id);
+        out.scriptId = script.id; out.createdScriptId = script.id;
+        out.lines.push(scriptLine(script));
+        out.lines.push("Se armó con el concepto actual: gancho, tesis, caption, comentario fijado y plan propios de este alimento.");
+        out.refKind = "guion"; out.refId = script.id;
+      } else if (script.auto) {
+        out.lines.push(scriptLine(script) + " Se regenera con el concepto actualizado.");
+        out.scriptId = script.id;
+        out.refKind = "guion"; out.refId = script.id;
+      } else {
+        out.lines.push("Guion manual: “" + short(script.title, 64) + "”. Está editado a mano y no se pisa.");
+        out.refKind = "guion"; out.refId = script.id;
+      }
+      out.title = idea.title;
+      out.toast = FOOD_LABELS[type] + " procesada: idea y guion actualizados";
+      return out;
+    }
+    if (type === "idea") {
+      let script = state.scripts.find((s) => s.ideaId === item.id && s.profileId === p.id);
+      if (!script) {
+        script = createAutoScript(item, item.format, item.cta, p, concept, "idea", item.id);
+        out.scriptId = script.id; out.createdScriptId = script.id;
+        out.lines.push(scriptLine(script));
+        out.lines.push("Guion, caption, comentario fijado y plan salen del concepto y de esta idea, no de una plantilla fija.");
+        out.refKind = "guion"; out.refId = script.id;
+      } else {
+        out.lines.push(scriptLine(script) + (script.auto ? " Se regenera con el concepto actualizado." : " Guion manual: se conserva."));
+        if (script.auto) out.scriptId = script.id;
+        out.refKind = "guion"; out.refId = script.id;
+      }
+      out.title = script.title;
+      out.toast = "Idea procesada: guion listo";
+      return out;
+    }
+    if (type === "script") {
+      if (action === "edicion") {
+        out.title = "Guion actualizado";
+        out.lines.push("Se relee el texto para actualizar tesis, palabras clave y prueba del concepto.");
+        out.lines.push("Queda como manual: los próximos cambios no lo pisan.");
+        out.refKind = "guion"; out.refId = item.id; out.scriptId = item.id;
+        out.toast = "Guion analizado · concepto actualizado";
+        return out;
+      }
+      const calEntry = schedulePiece(item, p, concept);
+      out.title = "Pieza programada";
+      out.lines.push("Calendario: " + fmtDate(calEntry.date) + " · " + calEntry.format + (calEntry.cta ? " · CTA " + calEntry.cta : " · sin keyword") + ".");
+      out.lines.push("Sale del guion “" + short(item.title, 60) + "”.");
+      out.refKind = "calendario"; out.refId = calEntry.id;
+      out.toast = "Guion procesado: pieza programada";
+      return out;
+    }
+    if (type === "audio") {
+      if (action === "alta") {
+        const openIdeas = state.ideas.filter((i) => i.profileId === p.id && i.status !== "Publicada" && !i.audioId);
+        const autoIdeaIds = new Set(state.scripts.filter((s) => s.profileId === p.id && s.auto).map((s) => s.ideaId));
+        const target = openIdeas.find((i) => autoIdeaIds.has(i.id)) || openIdeas[0];
+        if (target) {
+          target.audioId = item.id;
+          const linked = state.scripts.find((s) => s.ideaId === target.id && s.profileId === p.id && s.auto);
+          const manual = state.scripts.find((s) => s.ideaId === target.id && s.profileId === p.id && !s.auto);
+          out.title = target.title;
+          out.lines.push("Asignado a la idea “" + short(target.title, 60) + "”.");
+          if (linked) {
+            out.lines.push("El plan de grabación suma el audio: " + item.name + (item.artist ? " — " + item.artist : "") + (item.mood ? " · " + item.mood : "") + ".");
+            out.scriptId = linked.id; out.refKind = "guion"; out.refId = linked.id;
+          } else if (manual) {
+            out.lines.push("La idea tiene guion manual (“" + short(manual.title, 48) + "”): su plan no se pisa. El audio queda asignado a la idea.");
+            out.refKind = "guion"; out.refId = manual.id;
+          } else {
+            out.lines.push("El audio queda asignado a la idea; entra al plan cuando se escriba el guion.");
+          }
+        } else {
+          const idea = {
+            id: uid("i"), profileId: p.id, createdAt: todayISO(),
+            title: "Pieza con " + item.name,
+            hook: firstNonEmpty(concept.tesis, "Gancho a definir"),
+            thesis: firstNonEmpty(concept.promesa, "Qué querés que el otro entienda."),
+            proof: firstNonEmpty(concept.prueba, "Una prueba concreta."),
+            format: "Reel", cta: CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO",
+            status: "Semilla", audioId: item.id,
+            notes: "Creada desde el audio " + item.name + (item.mood ? " (" + item.mood + ")" : "") + "."
+          };
+          state.ideas.unshift(idea);
+          const script = createAutoScript(idea, "Reel", idea.cta, p, concept, "audio", item.id);
+          out.scriptId = script.id; out.createdScriptId = script.id;
+          out.title = idea.title;
+          out.lines.push("No había ideas abiertas: se creó “" + short(idea.title, 60) + "” con el audio asignado.");
+          out.lines.push(scriptLine(script));
+          out.refKind = "guion"; out.refId = script.id;
+        }
+      } else {
+        const used = state.ideas.filter((i) => i.profileId === p.id && i.audioId === item.id);
+        out.title = "Audio actualizado";
+        out.lines.push(used.length ? "Asignado a " + used.length + " idea(s); los guiones automáticos de esas ideas se regeneran." : "Todavía no está asignado a una idea.");
+        const linked = state.scripts.find((s) => s.auto && used.some((i) => i.id === s.ideaId));
+        const manual = used.length && !linked ? state.scripts.find((s) => !s.auto && used.some((i) => i.id === s.ideaId)) : null;
+        if (linked) { out.refKind = "guion"; out.refId = linked.id; }
+        else if (manual) { out.lines.push("La idea tiene guion manual (“" + short(manual.title, 48) + "”): su plan no se pisa."); out.refKind = "guion"; out.refId = manual.id; }
+      }
+      out.toast = "Audio procesado · concepto actualizado";
+      return out;
+    }
+    if (type === "metric") {
+      if (action === "alta") {
+        let idea = state.ideas.find((i) => i.profileId === p.id && i.sourceMetricId === item.id);
+        if (!idea) {
+          const rate = pct(rateOf(item));
+          const fmt = FORMATS.includes(item.format) ? item.format : "Reel";
+          const cta = CTA_KEYS.includes(item.cta) ? item.cta : (CTA_KEYS.includes(concept.cta) ? concept.cta : "ESPACIO");
+          const kws = keywordScores(foodEntries("metric", item), excludeWordsFor(p), 3).map((k) => k.word);
+          idea = {
+            id: uid("i"), profileId: p.id, createdAt: todayISO(), sourceMetricId: item.id,
+            title: "Segunda vuelta: " + short(item.title, 52),
+            hook: firstNonEmpty(firstSentence(item.notes), "Otra entrada para “" + short(item.title, 48) + "”."),
+            thesis: (item.format || "La pieza") + " en " + (item.platform || "la red") + " rindió " + rate + ": " + fmtNum(item.consultas) + " consulta(s) y " + fmtNum(item.compartidos) + " compartido(s). Repetir el tema con otra entrada.",
+            proof: fmtNum(item.alcance) + " de alcance · " + fmtNum(item.interacciones) + " interacciones · " + fmtNum(item.compartidos) + " compartidos · " + fmtNum(item.consultas) + " consultas.",
+            format: fmt, cta: cta, status: "Semilla", audioId: "",
+            notes: "Sale de la métrica “" + (item.title || "sin título") + "”." + (kws.length ? " Foco: " + kws.join(", ") + "." : "")
+          };
+          state.ideas.unshift(idea);
+          out.lines.push("Idea: “" + short(idea.title, 64) + "” · " + idea.format + " · CTA " + idea.cta + ".");
+        } else {
+          out.lines.push("Idea existente: “" + short(idea.title, 64) + "”.");
+        }
+        let script = state.scripts.find((s) => s.ideaId === idea.id && s.profileId === p.id);
+        if (!script) {
+          script = createAutoScript(idea, idea.format, idea.cta, p, concept, "metric", item.id);
+          out.scriptId = script.id; out.createdScriptId = script.id;
+          out.lines.push(scriptLine(script));
+          out.refKind = "guion"; out.refId = script.id;
+        } else {
+          out.lines.push(scriptLine(script) + (script.auto ? " Se regenera." : " Manual: se conserva."));
+          if (script.auto) out.scriptId = script.id;
+          out.refKind = "guion"; out.refId = script.id;
+        }
+        out.title = idea.title;
+        out.toast = "Métrica procesada: concepto, idea y guion actualizados";
+      } else {
+        out.title = "Métrica actualizada";
+        out.lines.push("Se recalculan tasa, mejor formato, CTA que más responde y prueba del concepto.");
+        out.lines.push("Los guiones automáticos se regeneran con la nueva lectura.");
+        out.toast = "Métrica procesada · concepto actualizado";
+      }
+      return out;
+    }
+    out.title = "Procesado";
+    out.toast = "Procesado";
+    return out;
+  }
+
+  function runProcess(type, item, action, mutate) {
+    const p = state.profiles.find((x) => x.id === item.profileId) || profile();
+    if (!p) return null;
+    const before = snapshotConcept(ensureConcept(p));
+    if (mutate) mutate();
+    if (action === "alta" || action === "edicion") item.processedAt = new Date().toISOString();
+    const mid = computeConcept(p.id) || {};
+    const product = productFor(type, item, action, p, mid);
+    const refreshed = refreshAutoScripts(p, mid).filter((s) => s.id !== product.createdScriptId);
+    if (refreshed.length) {
+      product.lines.push("Guiones automáticos regenerados (" + refreshed.length + "): " + refreshed.slice(0, 3).map((s) => "“" + short(s.title, 38) + "”").join(", ") + (refreshed.length > 3 ? "…" : "") + ".");
+      if (!product.refId) { product.refKind = "guion"; product.refId = refreshed[0].id; }
+    }
+    const conceptAfter = ensureConcept(p);
+    const changes = diffConcept(before, snapshotConcept(conceptAfter));
+    const lectura = analyzeFood(type, item, conceptAfter);
+    const entry = {
+      id: uid("pr"), profileId: p.id, at: new Date().toISOString(), type: type, action: action,
+      sourceId: item.id || "", sourceLabel: foodLabel(type, item),
+      steps: {
+        lectura: { lines: lectura.lines, keywords: lectura.keywords },
+        concepto: {
+          changes: changes,
+          despues: {
+            tesis: conceptAfter.tesis, angulo: conceptAfter.angulo, promesa: conceptAfter.promesa,
+            enemigo: conceptAfter.enemigo, cta: conceptAfter.cta, formato: conceptAfter.formato,
+            keywords: conceptAfter.keywords.slice()
+          }
+        },
+        producto: { title: product.title, lines: product.lines, refKind: product.refKind || "", refId: product.refId || "" }
+      }
+    };
+    if (!Array.isArray(state.journal)) state.journal = [];
+    state.journal.unshift(entry);
+    const mine = state.journal.filter((x) => x.profileId === p.id);
+    if (mine.length > 40) {
+      const keep = new Set(mine.slice(0, 40).map((x) => x.id));
+      state.journal = state.journal.filter((x) => x.profileId !== p.id || keep.has(x.id));
+    }
+    ui.lastProcessId = entry.id;
+    save();
+    return { entry: entry, toast: product.toast || (FOOD_LABELS[type] + " procesado"), concepto: conceptAfter };
+  }
+
+  function refreshConceptAndScripts(p) {
+    if (!p) return null;
+    refreshAutoScripts(p, computeConcept(p.id) || {});
+    return ensureConcept(p);
+  }
+
+  function rebuildAfterLoad() {
+    state.journal = [];
+    state.conceptMeta = {};
+    state.profiles.forEach((p) => {
+      refreshAutoScripts(p, computeConcept(p.id) || {});
+      ensureConcept(p);
+    });
+    save();
   }
 
   // ---------- piezas de interfaz ----------
@@ -2092,6 +2942,117 @@ window.ORBITA_SEED = {
 
   function copyBtn(kind, id, label) {
     return '<button type="button" class="btn btn-sm btn-ghost" data-action="copy" data-kind="' + esc(kind) + '" data-id="' + esc(id) + '">' + esc(label || "Copiar") + "</button>";
+  }
+
+  // ---------- piezas: concepto y procesos ----------
+  function fmtDateTime(iso) {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function conceptItem(num, label, text) {
+    return '<div class="concept-item"><div class="concept-label"><span class="mono">' + esc(num) + "</span>" + esc(label) + '</div><p>' + esc(text || "—") + "</p></div>";
+  }
+
+  function processRefButton(kind, id) {
+    if (!id || !kind) return "";
+    const label = { guion: "Abrir guion", idea: "Abrir idea", calendario: "Abrir calendario" }[kind] || "Abrir";
+    return '<button type="button" class="btn btn-sm btn-primary" data-action="open-ref" data-kind="' + esc(kind) + '" data-id="' + esc(id) + '">' + esc(label) + "</button>";
+  }
+
+  function renderProcessCard(entry, live) {
+    if (!entry) return "";
+    const s = entry.steps || {};
+    const when = entry.at ? fmtDateTime(entry.at) : "";
+    const producto = s.producto || { lines: [] };
+    const step = function (num, label, inner) {
+      return '<div class="process-step"><div class="process-step-head"><span class="step-num">' + num + '</span><span class="step-label">' + label + "</span></div>" + inner + "</div>";
+    };
+    const list = function (lines) {
+      return '<ul class="process-lines">' + (lines || []).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
+    };
+    const changes = (s.concepto && s.concepto.changes) || [];
+    const conceptInner = changes.length
+      ? list(changes)
+      : '<p class="small dim" style="margin:8px 0 0">El concepto se mantiene: el alimento confirma lo que ya estaba.</p>';
+    return (
+      '<article class="process-card' + (live ? " is-live" : "") + '">' +
+        '<div class="process-head">' +
+          "<div>" +
+            '<div class="eyebrow">' + esc((live ? "Producto devuelto" : "Proceso") + " · " + (FOOD_LABELS[entry.type] || entry.type) + " · " + (ACTION_LABELS[entry.action] || entry.action) + (when ? " · " + when : "")) + "</div>" +
+            "<strong>" + esc(entry.sourceLabel || "Alimento") + "</strong>" +
+          "</div>" +
+          '<div class="toolbar-group">' + processRefButton(producto.refKind, producto.refId) +
+            (live ? '<button type="button" class="btn btn-sm btn-ghost" data-action="dismiss-process">Cerrar</button>' : "") +
+          "</div>" +
+        "</div>" +
+        '<div class="process-steps">' +
+          step("01", "Lectura", list(s.lectura && s.lectura.lines)) +
+          step("02", "Concepto", conceptInner) +
+          step("03", "Producto", (producto.title ? '<p class="process-product-title">' + esc(producto.title) + "</p>" : "") + list(producto.lines)) +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderConceptCard(p, concept) {
+    return (
+      '<section class="card card-soft">' +
+        '<div class="card-head"><div><div class="eyebrow">Concepto vivo · v' + esc(String(concept.version || 1)) + '</div><h2>Qué sostiene ' + esc(p.name) + " hoy</h2></div>" +
+        '<button class="btn btn-sm" data-action="goto" data-view="concepto">Abrir concepto</button></div>' +
+        '<p class="quote" style="margin-bottom:10px">' + esc(concept.tesis) + "</p>" +
+        '<p class="small muted" style="margin-bottom:12px">' + esc(concept.angulo) + "</p>" +
+        '<div class="meta-row" style="margin-top:0">' +
+          badge("CTA " + concept.cta, "badge-solid") +
+          (concept.keywords || []).slice(0, 4).map(function (k) { return '<span class="tag">' + esc(k) + "</span>"; }).join("") +
+        "</div>" +
+      "</section>"
+    );
+  }
+
+  // ---------- vista: concepto ----------
+  function renderConcepto() {
+    const p = profile();
+    if (!p) return emptyBox("Sin perfiles", "Creá un perfil para ver su concepto.", '<button class="btn btn-primary" data-action="goto" data-view="perfiles">Ir a Perfiles</button>');
+    const c = ensureConcept(p);
+    const journal = (state.journal || []).filter(function (x) { return x.profileId === p.id; });
+    let html = pageHead("Concepto", "El concepto de " + p.name, "Se recalcula con cada referencia, idea, guion, audio, cuenta o métrica que cargás. Cada alimento entra por tres procesos: lectura, concepto y producto.", '<button class="btn btn-ghost" data-action="refresh-suggestions">Recalcular</button>');
+    html += (
+      '<section class="card" style="margin-bottom:18px">' +
+        '<div class="card-head">' +
+          '<div><div class="eyebrow">Versión ' + esc(String(c.version || 1)) + " · actualizado " + esc(fmtDate(c.updatedAt)) + '</div><h2>Qué sostiene ' + esc(p.name) + " hoy</h2></div>" +
+          '<div class="meta-row" style="margin-top:0">' + badge("CTA " + c.cta, "badge-solid") + badge(c.formato) + badge(c.plataforma, "badge-dim") + "</div>" +
+        "</div>" +
+        '<p class="lead" style="margin-bottom:18px">' + esc(c.resumen) + "</p>" +
+        '<div class="concept-grid">' +
+          conceptItem("01", "Tesis", c.tesis) +
+          conceptItem("02", "Ángulo", c.angulo) +
+          conceptItem("03", "Enemigo", c.enemigo) +
+          conceptItem("04", "Promesa", c.promesa) +
+          conceptItem("05", "Prueba", c.prueba) +
+          conceptItem("06", "A quién le habla", c.audiencia) +
+          conceptItem("07", "Tono", c.tono) +
+          conceptItem("08", "Pilares", (c.pilares || []).join(" · ") || "—") +
+        "</div>" +
+        '<div class="meta-row">' + (c.keywords || []).map(function (k) { return '<span class="tag">' + esc(k) + "</span>"; }).join("") + "</div>" +
+      "</section>"
+    );
+    html += (
+      '<section class="card" style="margin-bottom:18px">' +
+        '<div class="card-head"><h2>Qué lo está moviendo</h2><span class="small dim">El alimento más reciente pesa más</span></div>' +
+        ((c.drivers || []).length
+          ? '<div class="list">' + c.drivers.map(function (d) {
+              return '<div class="driver"><div><strong>' + esc(d.label) + "</strong><span>" + esc((FOOD_LABELS[d.type] || d.type) + " · " + d.rol) + "</span></div>" + badge("Peso " + String(d.peso).replace(".", ","), "badge-dim") + "</div>";
+            }).join("") + "</div>"
+          : emptyBox("Sin alimentos", "Cargá una referencia, idea o guion y el concepto se forma solo.")) +
+      "</section>"
+    );
+    html += '<div class="section-head"><h2>Últimos procesos</h2><span class="small dim">' + esc(String(journal.length)) + " en este perfil</span></div>";
+    html += journal.length
+      ? '<div class="journal">' + journal.map(function (entry) { return renderProcessCard(entry, false); }).join("") + "</div>"
+      : emptyBox("Todavía no hay procesos", "Cada vez que cargues o edites un alimento vas a ver acá sus tres procesos: lectura, concepto y producto.");
+    return html;
   }
 
   // ---------- vista: panel ----------
@@ -2111,6 +3072,7 @@ window.ORBITA_SEED = {
     const consultas = metrics.reduce((a, m) => a + num(m.consultas), 0);
     const sinGuion = ideas.filter((i) => i.status !== "Publicada" && !scripts.some((s) => s.ideaId === i.id)).length;
     const link = safeUrl(p.link);
+    const concept = ensureConcept(p);
     return (
       '<section class="hero">' +
         '<div class="eyebrow">' + esc(p.role || "Perfil") + (p.handle ? " · " + esc(p.handle) : "") + "</div>" +
@@ -2138,6 +3100,7 @@ window.ORBITA_SEED = {
           renderSuggestions(suggestions, 5) +
         "</section>" +
         '<div class="stack">' +
+          renderConceptCard(p, concept) +
           '<section class="card">' +
             '<div class="card-head"><h2>Ritmo de la semana</h2></div>' +
             '<ul class="moves">' +
@@ -2891,9 +3854,11 @@ window.ORBITA_SEED = {
             '<div class="card-head"><h2>Cómo funciona</h2></div>' +
             '<ul class="moves">' +
               '<li><div><strong>1 · Cargá el perfil</strong><span>Cliente o marca, a quién le habla, tono, oferta y CTA principal.</span></div></li>' +
-              '<li><div><strong>2 · Alimentá el ecosistema</strong><span>Referencias con su gancho, audios, cuentas del mercado y métricas reales.</span></div></li>' +
-              '<li><div><strong>3 · Dejá que sugiera</strong><span>El Panel y la vista Ideas cruzan todo y proponen qué guardar, qué escribir y qué repetir.</span></div></li>' +
-              '<li><div><strong>4 · Escribí y programá</strong><span>Cada idea se vuelve un paquete de guion y después una pieza en el calendario.</span></div></li>' +
+              '<li><div><strong>2 · Alimentá el ecosistema</strong><span>Referencias con su gancho, audios, cuentas del mercado, ideas, guiones y métricas reales.</span></div></li>' +
+              '<li><div><strong>3 · Tres procesos por alimento</strong><span>Cada alta, edición o baja se lee, mueve el concepto y devuelve un producto: idea, guion, pieza o idea nueva de segunda vuelta.</span></div></li>' +
+              '<li><div><strong>4 · El concepto se actualiza solo</strong><span>Tesis, ángulo, enemigo, promesa, prueba, CTA y formato salen de todos los alimentos del perfil. El más reciente pesa más y cada cambio sube la versión.</span></div></li>' +
+              '<li><div><strong>5 · Los guiones automáticos siguen el concepto</strong><span>Si editás un guion a mano, queda manual y no se pisa. Si editás la idea, se regenera. La vista Concepto guarda el historial de procesos.</span></div></li>' +
+              '<li><div><strong>6 · Dejá que sugiera y programá</strong><span>El Panel y la vista Ideas cruzan todo; cada idea se vuelve guion y cada guion, una pieza en el calendario.</span></div></li>' +
             "</ul>" +
           "</section>" +
         "</div>" +
@@ -2902,6 +3867,7 @@ window.ORBITA_SEED = {
           '<ul class="moves">' +
             '<li><div><strong>Bio = caption del reel</strong><span>Cuando se pide la bio, es el texto que va debajo del video. La presentación del perfil se edita en Perfiles.</span></div></li>' +
             '<li><div><strong>El caption no repite el guion</strong><span>El video lleva la idea y la emoción. El caption aporta diagnóstico y aplicación.</span></div></li>' +
+            '<li><div><strong>Cada alimento devuelve producto</strong><span>Referencia o cuenta → idea + guion. Idea → guion. Guion → pieza en calendario. Audio → idea o guion. Métrica → idea de segunda vuelta + guion.</span></div></li>' +
             '<li><div><strong>CTAs vigentes: ESPACIO, SISTEMA, BUCLE</strong><span>No se inventa una palabra nueva por pieza. El comentario fijado lleva el CTA.</span></div></li>' +
             '<li><div><strong>Una idea madre por semana</strong><span>Se traduce a reel, carrusel, secuencia, stories, pieza larga y DM.</span></div></li>' +
             '<li><div><strong>Sin pedir guardado ni reposteo</strong><span>Cierre con una elección de dos opciones o una palabra.</span></div></li>' +
@@ -2995,10 +3961,9 @@ window.ORBITA_SEED = {
     if (!p) return;
     if (a.type === "saveIdea") {
       const idea = Object.assign({ id: uid("i"), profileId: p.id, createdAt: todayISO() }, clone(a.draft));
-      state.ideas.unshift(idea);
-      save();
+      const res = runProcess("idea", idea, "alta", () => state.ideas.unshift(idea));
       render();
-      toast("Idea guardada");
+      toast(res ? res.toast : "Idea guardada");
     } else if (a.type === "makeScript") {
       createScriptFromIdea(a.ideaId);
     } else if (a.type === "goto") {
@@ -3012,19 +3977,20 @@ window.ORBITA_SEED = {
       const audio = state.audios.find((x) => x.id === a.audioId);
       if (!idea || !audio) { toast("No se encontró la idea o el audio."); return; }
       idea.audioId = audio.id;
+      refreshConceptAndScripts(p);
       save();
       render();
       toast("Audio asignado a “" + short(idea.title, 32) + "”");
     }
   }
 
-  function dataFromRef(ref) {
-    const idea = draftFromRef(ref, profile());
+  function dataFromRef(ref, concept) {
+    const idea = draftFromRef(ref, profile(), concept);
     return Object.assign({ id: uid("i"), profileId: ref.profileId, createdAt: todayISO() }, idea);
   }
 
-  function dataFromGap(m) {
-    const idea = draftFromGap(m, profile());
+  function dataFromGap(m, concept) {
+    const idea = draftFromGap(m, profile(), concept);
     return Object.assign({ id: uid("i"), profileId: m.profileId, createdAt: todayISO() }, idea);
   }
 
@@ -3036,28 +4002,30 @@ window.ORBITA_SEED = {
     const idea = list.find((i) => !i.audioId) || list.find((i) => i.audioId !== audio.id);
     if (idea) {
       idea.audioId = audio.id;
+      refreshConceptAndScripts(p);
       save();
       render();
       toast("Audio asignado a “" + short(idea.title, 34) + "”");
     } else {
+      const concept = computeConcept(p.id) || {};
       const newIdea = {
         id: uid("i"),
         profileId: p.id,
-        title: "Idea con " + audio.name,
-        hook: "Gancho a definir con " + audio.name + ".",
-        thesis: "Qué querés que el otro entienda.",
-        proof: "Una prueba concreta: caso, número o decisión.",
+        title: "Pieza con " + audio.name,
+        hook: firstNonEmpty(concept.tesis, "Gancho a definir con " + audio.name + "."),
+        thesis: firstNonEmpty(concept.promesa, "Qué querés que el otro entienda."),
+        proof: firstNonEmpty(concept.prueba, "Una prueba concreta: caso, número o decisión."),
         format: "Reel",
         cta: CTA_KEYS.includes(p.cta) ? p.cta : "ESPACIO",
         status: "Semilla",
         audioId: audio.id,
-        notes: "Creada desde Audios.",
+        notes: "Creada desde Audios: " + audio.name + (audio.mood ? " (" + audio.mood + ")" : "") + ".",
         createdAt: todayISO()
       };
-      state.ideas.unshift(newIdea);
+      const res = runProcess("idea", newIdea, "alta", () => state.ideas.unshift(newIdea));
       save();
       render();
-      toast("Idea creada con el audio");
+      toast(res ? res.toast : "Idea creada con el audio");
     }
   }
 
@@ -3084,10 +4052,11 @@ window.ORBITA_SEED = {
       const p = state.profiles.find((x) => x.id === id);
       if (!p) return;
       Object.assign(p, data);
+      refreshConceptAndScripts(p);
       ui.profileForm = null;
       save();
       render();
-      toast("Perfil actualizado");
+      toast("Perfil actualizado · concepto y guiones revisados");
     } else {
       const np = Object.assign({ id: uid("p"), createdAt: todayISO() }, data);
       state.profiles.push(np);
@@ -3114,18 +4083,18 @@ window.ORBITA_SEED = {
       takeaway: d.takeaway || "",
       tags: d.tags || ""
     };
+    let res;
     if (id) {
       const r = state.references.find((x) => x.id === id);
       if (!r) return;
-      Object.assign(r, data);
-      toast("Referencia actualizada");
+      res = runProcess("ref", r, "edicion", () => Object.assign(r, data));
     } else {
-      state.references.unshift(Object.assign({ id: uid("r"), profileId: profile().id }, data));
-      toast("Referencia guardada");
+      const item = Object.assign({ id: uid("r"), profileId: profile().id }, data);
+      res = runProcess("ref", item, "alta", () => state.references.unshift(item));
     }
     ui.refForm = null;
-    save();
     render();
+    toast(res ? res.toast : "Referencia procesada");
   }
 
   function submitAudio(form) {
@@ -3141,18 +4110,18 @@ window.ORBITA_SEED = {
       link: d.link || "",
       notes: d.notes || ""
     };
+    let res;
     if (id) {
       const a = state.audios.find((x) => x.id === id);
       if (!a) return;
-      Object.assign(a, data);
-      toast("Audio actualizado");
+      res = runProcess("audio", a, "edicion", () => Object.assign(a, data));
     } else {
-      state.audios.unshift(Object.assign({ id: uid("a"), profileId: profile().id }, data));
-      toast("Audio guardado");
+      const item = Object.assign({ id: uid("a"), profileId: profile().id }, data);
+      res = runProcess("audio", item, "alta", () => state.audios.unshift(item));
     }
     ui.audioForm = null;
-    save();
     render();
+    toast(res ? res.toast : "Audio procesado");
   }
 
   function submitMarket(form) {
@@ -3168,18 +4137,18 @@ window.ORBITA_SEED = {
       gap: d.gap || "",
       source: d.source || ""
     };
+    let res;
     if (id) {
       const m = state.market.find((x) => x.id === id);
       if (!m) return;
-      Object.assign(m, data);
-      toast("Cuenta actualizada");
+      res = runProcess("market", m, "edicion", () => Object.assign(m, data));
     } else {
-      state.market.unshift(Object.assign({ id: uid("m"), profileId: profile().id }, data));
-      toast("Cuenta guardada");
+      const item = Object.assign({ id: uid("m"), profileId: profile().id }, data);
+      res = runProcess("market", item, "alta", () => state.market.unshift(item));
     }
     ui.marketForm = null;
-    save();
     render();
+    toast(res ? res.toast : "Cuenta procesada");
   }
 
   function submitIdea(form) {
@@ -3199,18 +4168,18 @@ window.ORBITA_SEED = {
       audioId: audioOk ? d.audioId : "",
       notes: d.notes || ""
     };
+    let res;
     if (id) {
       const idea = state.ideas.find((x) => x.id === id);
       if (!idea) return;
-      Object.assign(idea, data);
-      toast("Idea actualizada");
+      res = runProcess("idea", idea, "edicion", () => Object.assign(idea, data));
     } else {
-      state.ideas.unshift(Object.assign({ id: uid("i"), profileId: p.id, createdAt: todayISO() }, data));
-      toast("Idea guardada");
+      const idea = Object.assign({ id: uid("i"), profileId: p.id, createdAt: todayISO() }, data);
+      res = runProcess("idea", idea, "alta", () => state.ideas.unshift(idea));
     }
     ui.ideaForm = null;
-    save();
     render();
+    toast(res ? res.toast : "Idea procesada");
   }
 
   function submitScriptNew(form) {
@@ -3222,16 +4191,19 @@ window.ORBITA_SEED = {
     const format = FORMATS.includes(d.format) ? d.format : "Reel";
     const cta = CTA_KEYS.includes(d.cta) ? d.cta : "ESPACIO";
     const src = idea || { title: title, hook: title, thesis: "", proof: "", notes: "", audioId: "" };
-    const script = buildScriptObject(src, format, cta, p);
+    const concept = computeConcept(p.id) || {};
+    const script = buildScriptObject(src, format, cta, p, concept);
     script.ideaId = idea ? idea.id : "";
-    state.scripts.unshift(script);
-    if (idea) idea.status = "En guion";
+    script.sourceType = "manual";
+    const res = runProcess("script", script, "alta", () => {
+      state.scripts.unshift(script);
+      if (idea) idea.status = "En guion";
+    });
     ui.scriptForm = false;
     ui.scriptId = script.id;
     ui.scriptEditId = null;
-    save();
     render();
-    toast("Guion creado");
+    toast(res ? res.toast : "Guion creado");
   }
 
   function submitScriptEdit(form) {
@@ -3241,7 +4213,7 @@ window.ORBITA_SEED = {
     if (!s) return;
     if (!d.title) { toast("Poné un título."); return; }
     const fmt = FORMATS.includes(d.format) ? d.format : "Reel";
-    Object.assign(s, {
+    const data = {
       title: d.title,
       format: fmt,
       cta: fmt === "Secuencia" ? "" : (CTA_KEYS.includes(d.cta) ? d.cta : "ESPACIO"),
@@ -3250,12 +4222,14 @@ window.ORBITA_SEED = {
       caption: d.caption || "",
       pinned: d.pinned || "",
       recordPlan: d.recordPlan || "",
+      auto: false,
+      edited: true,
       updatedAt: todayISO()
-    });
+    };
+    const res = runProcess("script", s, "edicion", () => Object.assign(s, data));
     ui.scriptEditId = null;
-    save();
     render();
-    toast("Guion actualizado");
+    toast(res ? res.toast : "Guion actualizado");
   }
 
   function submitCalendar(form) {
@@ -3307,18 +4281,18 @@ window.ORBITA_SEED = {
       consultas: Math.max(0, Math.round(Number(d.consultas) || 0)),
       notes: d.notes || ""
     };
+    let res;
     if (id) {
       const m = state.metrics.find((x) => x.id === id);
       if (!m) return;
-      Object.assign(m, data);
-      toast("Métrica actualizada");
+      res = runProcess("metric", m, "edicion", () => Object.assign(m, data));
     } else {
-      state.metrics.unshift(Object.assign({ id: uid("met"), profileId: p.id }, data));
-      toast("Métrica guardada");
+      const item = Object.assign({ id: uid("met"), profileId: p.id }, data);
+      res = runProcess("metric", item, "alta", () => state.metrics.unshift(item));
     }
     ui.metricForm = null;
-    save();
     render();
+    toast(res ? res.toast : "Métrica procesada");
   }
 
   // ---------- export / import ----------
@@ -3345,12 +4319,12 @@ window.ORBITA_SEED = {
         if (!parsed) throw new Error("formato");
         if (!confirm("¿Importar esta copia? Se reemplaza todo lo que tenés cargado.")) return;
         state = parsed;
-        save();
         resetProfileUI();
         ui.profileForm = null;
         ui.weekOffset = 0;
+        rebuildAfterLoad();
         render();
-        toast("Copia importada");
+        toast("Copia importada · concepto y guiones reconstruidos");
       } catch (e) {
         console.warn(e);
         toast("El archivo no es una copia válida de ÓRBITA.");
@@ -3363,17 +4337,17 @@ window.ORBITA_SEED = {
   function resetToSeed() {
     if (!confirm("¿Restaurar los datos de ejemplo? Se reemplaza todo lo que tenés cargado.")) return;
     state = normalizeState(defaultState());
-    save();
     resetProfileUI();
     ui.profileForm = null;
     ui.weekOffset = 0;
+    rebuildAfterLoad();
     render();
-    toast("Datos de ejemplo restaurados");
+    toast("Datos de ejemplo restaurados · concepto reconstruido");
   }
 
   function clearAll() {
     if (!confirm("¿Borrar todo? Se eliminan perfiles, referencias, ideas, guiones, calendario y métricas. No se puede deshacer.")) return;
-    state = { version: 1, activeProfileId: "", profiles: [], references: [], audios: [], market: [], ideas: [], scripts: [], calendar: [], metrics: [] };
+    state = { version: 1, activeProfileId: "", profiles: [], references: [], audios: [], market: [], ideas: [], scripts: [], calendar: [], metrics: [], journal: [], conceptMeta: {} };
     save();
     resetProfileUI();
     ui.profileForm = null;
@@ -3447,9 +4421,11 @@ window.ORBITA_SEED = {
         if (state.profiles.length <= 1) { toast("Dejá al menos un perfil."); break; }
         if (!confirm("¿Eliminar “" + p.name + "”? Se borran también sus ideas, guiones, referencias, audios, mercado, calendario y métricas.")) break;
         state.profiles = state.profiles.filter((x) => x.id !== id);
-        ["references", "audios", "market", "ideas", "scripts", "calendar", "metrics"].forEach((k) => {
+        ["references", "audios", "market", "ideas", "scripts", "calendar", "metrics", "journal"].forEach((k) => {
           state[k] = state[k].filter((x) => x.profileId !== id);
         });
+        if (state.conceptMeta) delete state.conceptMeta[id];
+        if (ui.lastProcessId && !state.journal.some((x) => x.id === ui.lastProcessId)) ui.lastProcessId = null;
         if (ui.profileForm === id) ui.profileForm = null;
         if (state.activeProfileId === id) {
           state.activeProfileId = state.profiles[0].id;
@@ -3483,21 +4459,23 @@ window.ORBITA_SEED = {
       case "ref-to-idea": {
         const r = state.references.find((x) => x.id === id);
         if (!r) break;
-        state.ideas.unshift(dataFromRef(r));
-        save();
+        const p = profile();
+        const idea = dataFromRef(r, computeConcept(p.id) || {});
+        const res = runProcess("idea", idea, "alta", () => state.ideas.unshift(idea));
         go("ideas");
-        toast("Idea guardada desde la referencia");
+        toast(res ? res.toast : "Idea guardada desde la referencia");
         break;
       }
       case "ref-delete": {
         const r = state.references.find((x) => x.id === id);
         if (!r) break;
         if (!confirm("¿Eliminar la referencia de " + (r.author || "este autor") + "?")) break;
-        state.references = state.references.filter((x) => x.id !== id);
+        const res = runProcess("ref", r, "baja", () => {
+          state.references = state.references.filter((x) => x.id !== id);
+        });
         if (ui.refForm === id) ui.refForm = null;
-        save();
         render();
-        toast("Referencia eliminada");
+        toast(res ? res.toast : "Referencia eliminada");
         break;
       }
 
@@ -3523,12 +4501,13 @@ window.ORBITA_SEED = {
         const a = state.audios.find((x) => x.id === id);
         if (!a) break;
         if (!confirm("¿Eliminar el audio “" + a.name + "”? Se quita de las ideas que lo usaban.")) break;
-        state.audios = state.audios.filter((x) => x.id !== id);
-        state.ideas.forEach((i) => { if (i.audioId === id) i.audioId = ""; });
+        const res = runProcess("audio", a, "baja", () => {
+          state.audios = state.audios.filter((x) => x.id !== id);
+          state.ideas.forEach((i) => { if (i.audioId === id) i.audioId = ""; });
+        });
         if (ui.audioForm === id) ui.audioForm = null;
-        save();
         render();
-        toast("Audio eliminado");
+        toast(res ? res.toast : "Audio eliminado");
         break;
       }
 
@@ -3549,22 +4528,24 @@ window.ORBITA_SEED = {
         break;
       case "market-to-idea": {
         const m = state.market.find((x) => x.id === id);
-        if (!m || !m.gap) break;
-        state.ideas.unshift(dataFromGap(m));
-        save();
+        if (!m) break;
+        const p = profile();
+        const idea = dataFromGap(m, computeConcept(p.id) || {});
+        const res = runProcess("idea", idea, "alta", () => state.ideas.unshift(idea));
         go("ideas");
-        toast("Idea creada desde el hueco");
+        toast(res ? res.toast : "Idea creada desde el hueco");
         break;
       }
       case "market-delete": {
         const m = state.market.find((x) => x.id === id);
         if (!m) break;
         if (!confirm("¿Eliminar la cuenta " + (m.account || "") + " del mercado?")) break;
-        state.market = state.market.filter((x) => x.id !== id);
+        const res = runProcess("market", m, "baja", () => {
+          state.market = state.market.filter((x) => x.id !== id);
+        });
         if (ui.marketForm === id) ui.marketForm = null;
-        save();
         render();
-        toast("Cuenta eliminada");
+        toast(res ? res.toast : "Cuenta eliminada");
         break;
       }
 
@@ -3611,23 +4592,24 @@ window.ORBITA_SEED = {
         copy.title = idea.title + " (copia)";
         copy.status = "Semilla";
         copy.createdAt = todayISO();
-        state.ideas.unshift(copy);
-        save();
+        copy.processedAt = "";
+        const res = runProcess("idea", copy, "alta", () => state.ideas.unshift(copy));
         render();
-        toast("Idea duplicada");
+        toast(res ? res.toast : "Idea duplicada");
         break;
       }
       case "idea-delete": {
         const idea = state.ideas.find((x) => x.id === id);
         if (!idea) break;
         if (!confirm("¿Eliminar la idea “" + idea.title + "”? Los guiones y piezas vinculadas se conservan sin la idea.")) break;
-        state.ideas = state.ideas.filter((x) => x.id !== id);
-        state.scripts.forEach((s) => { if (s.ideaId === id) s.ideaId = ""; });
-        state.calendar.forEach((c) => { if (c.ideaId === id) c.ideaId = ""; });
+        const res = runProcess("idea", idea, "baja", () => {
+          state.ideas = state.ideas.filter((x) => x.id !== id);
+          state.scripts.forEach((s) => { if (s.ideaId === id) s.ideaId = ""; });
+          state.calendar.forEach((c) => { if (c.ideaId === id) c.ideaId = ""; });
+        });
         if (ui.ideaForm === id) ui.ideaForm = null;
-        save();
         render();
-        toast("Idea eliminada");
+        toast(res ? res.toast : "Idea eliminada");
         break;
       }
 
@@ -3667,30 +4649,44 @@ window.ORBITA_SEED = {
         const s = state.scripts.find((x) => x.id === id);
         const idea = s && s.ideaId ? state.ideas.find((i) => i.id === s.ideaId) : null;
         if (!s || !idea) { toast("Este guion no viene de una idea."); break; }
-        if (!confirm("Se reemplazan guion, caption, comentario y plan por un borrador nuevo armado desde la idea. ¿Seguir?")) break;
-        const fresh = buildScriptObject(idea, s.format, s.cta, profile());
-        ["screen", "guion", "caption", "pinned", "recordPlan"].forEach((k) => { s[k] = fresh[k]; });
-        s.updatedAt = todayISO();
+        if (!confirm("Se reemplazan guion, caption, comentario y plan con el concepto actual. ¿Seguir?")) break;
+        const p = profile();
+        const concept = computeConcept(p.id) || {};
+        const audio = idea.audioId ? state.audios.find((a) => a.id === idea.audioId) : null;
+        const fresh = buildScriptFields(idea, s.format, s.cta, p, concept, audio);
+        const res = runProcess("script", s, "edicion", () => {
+          s.title = fresh.title;
+          s.screen = fresh.screen;
+          s.guion = fresh.guion;
+          s.caption = fresh.caption;
+          s.pinned = fresh.pinned;
+          s.recordPlan = fresh.recordPlan;
+          s.cta = fresh.cta;
+          s.auto = true;
+          s.edited = false;
+          s.conceptVersion = concept.version || 0;
+          s.updatedAt = todayISO();
+        });
         ui.scriptEditId = null;
-        save();
         render();
-        toast("Borrador regenerado");
+        toast(res ? res.toast : "Borrador regenerado");
         break;
       }
       case "script-delete": {
         const s = state.scripts.find((x) => x.id === id);
         if (!s) break;
         if (!confirm("¿Eliminar el guion “" + s.title + "”?")) break;
-        state.scripts = state.scripts.filter((x) => x.id !== id);
-        if (s.ideaId && !state.scripts.some((x) => x.ideaId === s.ideaId)) {
-          const idea = state.ideas.find((i) => i.id === s.ideaId);
-          if (idea && idea.status === "En guion") idea.status = "Lista";
-        }
+        const res = runProcess("script", s, "baja", () => {
+          state.scripts = state.scripts.filter((x) => x.id !== id);
+          if (s.ideaId && !state.scripts.some((x) => x.ideaId === s.ideaId)) {
+            const idea = state.ideas.find((i) => i.id === s.ideaId);
+            if (idea && idea.status === "En guion") idea.status = "Lista";
+          }
+        });
         if (ui.scriptId === id) ui.scriptId = null;
         if (ui.scriptEditId === id) ui.scriptEditId = null;
-        save();
         render();
-        toast("Guion eliminado");
+        toast(res ? res.toast : "Guion eliminado");
         break;
       }
 
@@ -3757,13 +4753,45 @@ window.ORBITA_SEED = {
         const m = state.metrics.find((x) => x.id === id);
         if (!m) break;
         if (!confirm("¿Eliminar la métrica de “" + m.title + "”?")) break;
-        state.metrics = state.metrics.filter((x) => x.id !== id);
+        const res = runProcess("metric", m, "baja", () => {
+          state.metrics = state.metrics.filter((x) => x.id !== id);
+        });
         if (ui.metricForm === id) ui.metricForm = null;
-        save();
         render();
-        toast("Métrica eliminada");
+        toast(res ? res.toast : "Métrica eliminada");
         break;
       }
+
+      // concepto y procesos
+      case "open-ref": {
+        const kind = el.dataset.kind;
+        if (kind === "guion") {
+          const s = state.scripts.find((x) => x.id === id);
+          if (!s) break;
+          ui.scriptId = s.id;
+          ui.scriptEditId = null;
+          ui.scriptForm = false;
+          go("guiones");
+        } else if (kind === "idea") {
+          const i = state.ideas.find((x) => x.id === id);
+          if (!i) break;
+          ui.ideaForm = null;
+          go("ideas");
+        } else if (kind === "calendario") {
+          const c = state.calendar.find((x) => x.id === id);
+          if (!c) break;
+          const target = parseISO(startOfWeekISO(parseISO(c.date) || new Date()));
+          const base = parseISO(startOfWeekISO(new Date()));
+          ui.weekOffset = target && base ? Math.round((target.getTime() - base.getTime()) / 604800000) : 0;
+          ui.calForm = null;
+          go("calendario");
+        }
+        break;
+      }
+      case "dismiss-process":
+        ui.lastProcessId = null;
+        render();
+        break;
 
       // ajustes
       case "export":
@@ -3855,9 +4883,12 @@ window.ORBITA_SEED = {
       return;
     }
 
+    if (p) ensureConcept(p);
+
     let html = "";
     switch (ui.view) {
       case "panel": html = renderPanel(); break;
+      case "concepto": html = renderConcepto(); break;
       case "perfiles": html = renderPerfiles(); break;
       case "referencias": html = renderReferencias(); break;
       case "audios": html = renderAudios(); break;
@@ -3868,6 +4899,10 @@ window.ORBITA_SEED = {
       case "metricas": html = renderMetricas(); break;
       case "ajustes": html = renderAjustes(); break;
       default: html = renderPanel();
+    }
+    if (ui.lastProcessId && p && ["panel", "referencias", "audios", "mercado", "ideas", "guiones", "calendario", "metricas"].includes(ui.view)) {
+      const entry = (state.journal || []).find((x) => x.id === ui.lastProcessId && x.profileId === p.id);
+      if (entry) html = '<div class="live-process">' + renderProcessCard(entry, true) + "</div>" + html;
     }
     viewEl.innerHTML = html;
 
